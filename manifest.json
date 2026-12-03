@@ -2,7 +2,7 @@
   "name": "MADURA MART",
   "short_name": "MADURA MART",
   "description": "Belanja Sembako I kemadura mart aja",
-  "start_url": "./Madura-Mart-Chat-Madu.html",
+  "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#c81e1e",
