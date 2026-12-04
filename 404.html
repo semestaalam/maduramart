@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WARUNG MADURA</title>
+<script>
+(function(){
+  var path = (location.pathname||'').replace(/^\/+/, '').replace(/\/$/, '').replace(/\.html$/, '');
+  if(path && path!=='index' && path!=='404'){
+    try{ sessionStorage.setItem('warungmadura_warung_id', path.toLowerCase()); }catch(e){}
+    location.replace('/index.html?warung=' + encodeURIComponent(path.toLowerCase()));
+  } else {
+    location.replace('/index.html');
+  }
+})();
+</script>
+</head><body style="font-family:sans-serif;text-align:center;padding:40px"><h2>WARUNG MADURA</h2><p>Sebentar ya, lagi dibuka...</p><p><a href="/index.html">Klik di sini kalau tidak terbuka</a></p></body></html>
