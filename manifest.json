@@ -1,7 +1,7 @@
 {
-  "name": "MADURA MART",
-  "short_name": "MADURA MART",
-  "description": "Belanja Sembako I kemadura mart aja",
+  "name": "WARUNG MADURA",
+  "short_name": "WARUNG MADURA",
+  "description": "Belanja Sembako di Warung Madura aja",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#ffffff",
