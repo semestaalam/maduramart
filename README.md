@@ -1,2 +1,2 @@
 # warungmadura
-Belanja Sembako I kemadura mart aja
+Belanja Sembako I kewarung madura aja
