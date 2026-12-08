@@ -456,22 +456,12 @@ loadBerandaSlots(); renderHome(); renderCats(); renderBerandaSlotsEdit(); try{ r
   function visible(id){var e=el(id);return !!(e && e.style.display!=='none' && e.offsetParent!==null)}
   function slugify(v){return String(v||'').toLowerCase().replace(/[^a-z0-9]+/g,'')}
   function scope(){
-    var path=(location.pathname||'/').toLowerCase().replace(/\/$/,'');
-    var m=path.match(/^\/(warung[a-z0-9]+)$/);
-    if(m) return {id:'warung_'+m[1],type:'warung',slug:m[1]};
-    if(visible('admin_dashboard_wrap')) return {id:'admin',type:'admin',slug:'admin'};
-    if(visible('dashboard_full')){
-      var nm=(el('edit_nama_warung')&&el('edit_nama_warung').value)||'';
-      if(!nm && typeof ambilKunci==='function') {try{nm=ambilKunci('nama_warung')||'';}catch(e){}}
-      if(!nm){
-        var em=(localStorage.getItem('akun_email_login')||'').toLowerCase().trim();
-        try{(window.daftarWarungList||[]).some(function(w){if(String(w.email||'').toLowerCase()===em){nm=w.nama||'';return true;}return false;});}catch(e){}
-      }
-      var sl=slugify(nm);
-      if(!sl) sl=slugify(localStorage.getItem('akun_email_login')||window._warungKunci||'pemilik');
-      return {id:'warung_'+sl,type:'warung',slug:sl};
-    }
-    return {id:'admin',type:'admin',slug:'admin'};
+    // Satu identitas penyimpanan untuk halaman warung dan dashboard pemilik.
+    // ruangAktif() juga dipakai oleh jembatan localStorage -> Supabase.
+    var ruang=(typeof window.ruangAktif==='function')?window.ruangAktif():'admin';
+    var isWarung=String(ruang).indexOf('warung:')===0;
+    var sl=isWarung?String(ruang).slice(7):'admin';
+    return {id:String(ruang),type:isWarung?'warung':'admin',slug:sl};
   }
   function cloneSlots(src){var a=[];for(var i=0;i<9;i++){var x=src&&src[i]?src[i]:{};a.push({name:String(x.name||('Kotak '+(i+1))),price:Number(x.price)||0,img:String(x.img||''),qty:Number(x.qty)||0});}return a;}
   function setSlots(a){var v=cloneSlots(a);if(Array.isArray(window.berandaSlots)){window.berandaSlots.splice(0,window.berandaSlots.length);v.forEach(function(x){window.berandaSlots.push(x);});}else window.berandaSlots=v;}
@@ -530,7 +520,7 @@ loadBerandaSlots(); renderHome(); renderCats(); renderBerandaSlotsEdit(); try{ r
     cache[sc.id]=slots;loadedPublic[sc.id]=true;return sc;
   }
   function priceValue(id){var x=el(id);var n=x?Number(String(x.value||'').replace(/[^0-9.-]/g,'')):0;return Number.isFinite(n)?n:0;}
-  async function uploadImage(file,index,admin){
+  async function uploadImage(file,index,admin,namaFile){
     if(!file) return null;
     if(!/^image\//i.test(file.type||'')) throw new Error('File harus berupa gambar.');
     if(file.size>12*1024*1024) throw new Error('Ukuran gambar maksimal 12 MB.');
@@ -542,7 +532,11 @@ loadBerandaSlots(); renderHome(); renderCats(); renderBerandaSlotsEdit(); try{ r
     });
     var parts=dataUrl.split(','),mime=(dataUrl.match(/^data:([^;]+)/)||[])[1]||'image/jpeg';
     var bin=atob(parts[1]),bytes=new Uint8Array(bin.length);for(var j=0;j<bin.length;j++)bytes[j]=bin.charCodeAt(j);
-    var sc=scope(),path=sc.id+'/beranda/slot_'+(index+1)+'_'+Date.now()+'.jpg';
+    var sc=scope();
+    var safeName=String(namaFile||'').replace(/[^a-z0-9._-]/gi,'_');
+    if(!safeName) safeName='gambar_'+(index+1)+'.jpg';
+    var folder=sc.id.replace(/[^a-z0-9_-]/gi,'_');
+    var path=folder+'/media/'+Date.now()+'_'+safeName;
     var up=await window.supabaseClient.storage.from(BUCKET).upload(path,new Blob([bytes],{type:mime}),{upsert:false,contentType:mime,cacheControl:'3600'});
     if(up.error) throw new Error('Upload Storage gagal: '+up.error.message);
     var pub=window.supabaseClient.storage.from(BUCKET).getPublicUrl(path);
@@ -562,7 +556,7 @@ loadBerandaSlots(); renderHome(); renderCats(); renderBerandaSlotsEdit(); try{ r
     var active=scope();if(!loadedPublic[active.id]){await loadPublic();loadedPublic[active.id]=true;}var grid=el('homeGrid');if(!grid)return;
     grid.innerHTML=getSlots().map(function(p,i){var img=p.img?'<img src="'+safe(p.img)+'" alt="'+safe(p.name)+'">':'<div style="aspect-ratio:1/1;background:#f2f2f2;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:28px">🛒</div>';return '<div class="card">'+img+'<div style="font-weight:bold;margin-top:6px">'+safe(p.name)+'</div><div>Rp '+(Number(p.price)||0).toLocaleString('id-ID')+'</div><div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-top:6px"><button onclick="kurangBeranda('+i+')" style="width:32px;height:32px;border:1px solid #ddd;background:#fff;border-radius:8px;font-weight:bold;font-size:18px">-</button><span style="min-width:20px;text-align:center;font-weight:bold">'+(p.qty||0)+'</span><button onclick="tambahKeranjangBeranda('+i+')" style="width:32px;height:32px;background:#c81e1e;color:#fff;border:0;border-radius:8px;font-weight:bold;font-size:18px">+</button></div></div>';}).join('');
   };
-  window.supaUploadGambar=async function(file,name){var idx=0;var m=String(name||'').match(/(\d+)/);if(m)idx=Math.max(0,Number(m[1])-1);return uploadImage(file,idx,false)};
+  window.supaUploadGambar=async function(file,name){var idx=0;var m=String(name||'').match(/(\d+)/);if(m)idx=Math.max(0,Number(m[1])-1);return uploadImage(file,idx,false,name)};
   window.gambarBerandaSlot=async function(i,input){var f=input&&input.files&&input.files[0];if(!f)return;try{input.disabled=true;var url=await uploadImage(f,i,false);berandaSlots[i].img=url;await saveDraft();renderEditor('beranda_slots_edit',false);alert('Gambar kotak '+(i+1)+' berhasil diunggah ke Supabase Storage. Tekan Publish agar tampil di beranda.');}catch(e){alert(e.message||'Gambar gagal diunggah.');}finally{if(input){input.disabled=false;input.value='';}}};
   window.adminGambarBeranda=async function(i,input){var f=input&&input.files&&input.files[0];if(!f)return;try{input.disabled=true;var url=await uploadImage(f,i,true);berandaSlots[i].img=url;await saveDraft();renderEditor('admin_beranda_slots_edit',true);alert('Gambar kotak '+(i+1)+' berhasil diunggah ke Supabase Storage. Tekan Publish agar tampil di beranda.');}catch(e){alert(e.message||'Gambar gagal diunggah.');}finally{if(input){input.disabled=false;input.value='';}}};
   async function saveSlot(i,admin){var pfx=admin?'admin_slot_':'slot_';var n=el(pfx+'nama_'+i),h=el(pfx+'harga_'+i);if(n)berandaSlots[i].name=n.value.trim()||('Kotak '+(i+1));berandaSlots[i].price=priceValue(pfx+'harga_'+i);await saveDraft();if(admin)renderEditor('admin_beranda_slots_edit',true);else renderEditor('beranda_slots_edit',false);alert('Kotak '+(i+1)+' berhasil disimpan sebagai draft di Supabase.');}
