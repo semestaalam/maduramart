@@ -1,80 +1,42 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WARUNG MADURA - Membuka Warung...</title>
-<meta name="theme-color" content="#c81e1e">
-<style>*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#fff;color:#111;text-align:center}
-header{padding:14px;border-bottom:1px solid #eee}header h1{margin:0;color:#c81e1e;font-size:24px;line-height:1}
-.sub{color:#555;font-size:14px;margin-top:2px}
-.wrap{max-width:520px;margin:0 auto;padding:28px 16px 60px}
-.kotak{border:1px solid #eee;border-radius:12px;padding:18px;margin-top:16px}
-#slug{font-weight:bold;color:#c81e1e;word-break:break-all}
-.btn{width:100%;padding:13px;background:#c81e1e;color:#fff;border:0;border-radius:10px;font-weight:bold;font-size:15px;cursor:pointer}
-.btn2{width:100%;padding:13px;background:#fff;border:1px solid #c81e1e;color:#c81e1e;border-radius:10px;font-weight:bold;font-size:15px;cursor:pointer;margin-top:8px}
-.kecil{font-size:12px;color:#777;margin-top:10px;line-height:1.6}
-.spinner{width:36px;height:36px;border:4px solid #f2f2f2;border-top:4px solid #c81e1e;border-radius:50%;margin:14px auto;animation:putar 1s linear infinite}
-@keyframes putar{to{transform:rotate(360deg)}}
-#status{font-size:14px;line-height:1.6}
-</style></head><body>
-<header><h1>WARUNG MADURA</h1><div class="sub">WARUNG MU</div></header>
-<div class="wrap">
-<div class="kotak">
-<div class="spinner" id="spinner"></div>
-<p id="status">Membuka warung...<br>Mohon tunggu sebentar.</p>
-<p>Alamat yang dibuka:<br><span id="slug">-</span></p>
-<button class="btn" id="btnBuka" onclick="bukaWarung()">BUKA WARUNG</button>
-<button class="btn2" onclick="keBeranda()">KE BERANDA UTAMA</button>
-<p class="kecil" id="info">Halaman ini muncul karena alamat warung langsung dibuka.<br>Aplikasi tetap dibuka dengan warung yang sama, tidak dibuang ke warung lain.<br>@2026 Developer by Semesta Alam under Indonesian SSD Foundation</p>
-</div>
-</div>
-<script>
-(function(){
-  var path = (location.pathname||'/').toLowerCase().replace(/\/$/,'');
-  var slug = '';
-  var m = path.match(/\/(warung[a-z0-9]+)$/);
-  if(m) slug = m[1];
-  // Dukung juga ?warung=warungdaus dan #/warungdaus
-  try{
-    var q = new URLSearchParams(location.search).get('warung');
-    if(q) slug = q.toLowerCase().replace(/[^a-z0-9]/g,'');
-    var h = (location.hash||'').toLowerCase().match(/warung[a-z0-9]+/);
-    if(h && !slug) slug = h[0];
-  }catch(e){}
-  document.getElementById('slug').textContent = slug ? ('/' + slug) : '/ (Beranda Utama)';
-  window._slug404 = slug;
-
-  window.keBeranda = function(){ location.href = '/'; };
-
-  window.bukaWarung = function(){
-    var s = window._slug404 || '';
-    // Simpan dulu, supaya kalau index gagal baca path, warung tetap tidak hilang
-    try{ sessionStorage.setItem('wm_404_slug', s); }catch(e){}
-    if(!s){ location.href = '/'; return; }
-    // Cara 1 (paling benar untuk GitHub Pages): kembalikan path asli,
-    // lalu muat isi index.html dan tampilkan di path warung itu.
-    // Jadi wadahBerandaWarung() di Index FIXED membaca /warung... yang benar.
-    fetch('/index.html', {cache:'no-cache'}).then(function(r){
-      if(!r.ok) throw new Error('index tidak ketemu');
-      return r.text();
-    }).then(function(teks){
-      try{ history.replaceState(null, '', '/' + s); }catch(e){}
-      document.open(); document.write(teks); document.close();
-    }).catch(function(){
-      // Cara 2 (cadangan kalau offline / fetch diblokir): ke index dengan ?warung=
-      document.getElementById('status').innerHTML = 'Koneksi lambat. Mencoba cara kedua...';
-      location.href = '/index.html?warung=' + encodeURIComponent(s);
-    });
-  };
-
-  // Otomatis buka, tanpa perlu klik. Kalau gagal, tombol tetap ada.
-  setTimeout(function(){
-    if(!navigator.onLine){
-      document.getElementById('spinner').style.display='none';
-      document.getElementById('status').innerHTML = 'Perangkat sedang offline.<br>Nyalakan internet, lalu klik BUKA WARUNG.';
-      return;
-    }
-    bukaWarung();
-  }, 600);
-})();
-</script>
-</body></html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#c81e1e">
+  <meta name="robots" content="noindex,follow">
+  <title>Halaman Tidak Ditemukan - WARUNG MADURA</title>
+  <style>
+    *{box-sizing:border-box}
+    html,body{margin:0;min-height:100%;font-family:Arial,Helvetica,sans-serif}
+    body{min-height:100vh;background:#fff7f7;color:#292929;display:flex;align-items:center;justify-content:center;padding:22px}
+    .wrap{width:100%;max-width:560px;text-align:center;background:#fff;border:1px solid #f0dada;border-radius:20px;padding:38px 25px;box-shadow:0 12px 35px rgba(120,0,0,.08)}
+    .brand{font-size:clamp(23px,5vw,30px);font-weight:900;color:#c81e1e;letter-spacing:.4px;margin-bottom:24px}
+    .number{font-size:clamp(82px,22vw,132px);line-height:.95;font-weight:900;color:#c81e1e;letter-spacing:-7px;margin:0}
+    .icon{width:76px;height:76px;margin:20px auto 12px;border-radius:50%;background:#fff0f0;display:flex;align-items:center;justify-content:center;color:#c81e1e;font-size:38px;font-weight:bold}
+    h1{font-size:clamp(21px,5vw,27px);margin:12px 0 10px;color:#222}
+    p{font-size:15px;line-height:1.65;color:#666;margin:0 auto 24px;max-width:420px}
+    .actions{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}
+    a{display:inline-block;text-decoration:none;font-weight:700;border-radius:10px;padding:13px 20px;font-size:14px;transition:.15s}
+    .home{background:#c81e1e;color:#fff}
+    .back{background:#fff;color:#c81e1e;border:1px solid #e6bcbc}
+    a:hover{filter:brightness(.95);transform:translateY(-1px)}
+    footer{font-size:11px;color:#999;margin-top:30px}
+    @media(max-width:380px){.wrap{padding:30px 18px}.actions a{width:100%}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="brand">WARUNG MADURA</div>
+    <p class="number">404</p>
+    <div class="icon" aria-hidden="true">!</div>
+    <h1>Halaman Tidak Ditemukan</h1>
+    <p>Maaf, halaman atau alamat warung yang kamu cari tidak tersedia. Mungkin alamatnya salah, halaman sudah dipindahkan, atau warung tersebut belum terdaftar.</p>
+    <div class="actions">
+      <a class="home" href="/">Kembali ke Beranda</a>
+      <a class="back" href="javascript:history.back()">Kembali ke Halaman Sebelumnya</a>
+    </div>
+    <footer>WARUNG MADURA · Belanja mudah, dekat, dan praktis.</footer>
+  </main>
+</body>
+</html>
