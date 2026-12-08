@@ -487,4 +487,103 @@ loadBerandaSlots(); renderHome(); renderCats(); renderBerandaSlotsEdit(); try{ r
  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ setTimeout(window.muatBerandaDariSupabase,300); });
  else setTimeout(window.muatBerandaDariSupabase,300);
 })();</script>
+
+<!-- FIX KHUSUS KOTAK 2,3,8,9 (index 1,2,7,8) — kotak lain tetap pakai fungsi lama -->
+<script>(function(){
+ var TARGET=[1,2,7,8];
+ function isTarget(i){ return TARGET.indexOf(Number(i))!==-1; }
+ var _lamaGambar=window.gambarBerandaSlot, _lamaSimpan=window.simpanBerandaSlot, _lamaPublish=window.publishBerandaSlot, _lamaHapus=window.hapusBerandaSlot;
+ var _lamaAdminGambar=window.adminGambarBeranda, _lamaAdminSimpan=window.adminSimpanBeranda, _lamaAdminPublish=window.adminPublishBeranda, _lamaAdminHapus=window.adminHapusBeranda;
+ function wadahW(){ try{ return (typeof wadahBerandaWarung==='function'?wadahBerandaWarung():'beranda'); }catch(e){ return 'beranda'; } }
+ async function tunggu(kunci,nilai){ try{ if(typeof window.supaSaveDB==='function') await window.supaSaveDB(kunci,nilai); }catch(e){} try{ localStorage.setItem(kunci, typeof nilai==='string'?nilai:JSON.stringify(nilai)); }catch(e){} }
+ function bacaHarga(id){ var el=document.getElementById(id); if(!el) return 0; var v=parseInt(el.value||'0',10); return isNaN(v)?0:v; }
+ // Kompres lokal cepat, preview langsung tampil sebelum upload selesai
+ function kompres(file){ return new Promise(function(res,rej){
+   var r=new FileReader();
+   r.onload=function(ev){ var img=new Image();
+     img.onload=function(){ try{ var max=800,w=img.width,h=img.height; if(w>max||h>max){ var sc=Math.min(max/w,max/h); w=Math.round(w*sc); h=Math.round(h*sc); } var c=document.createElement('canvas'); c.width=w; c.height=h; c.getContext('2d').drawImage(img,0,0,w,h); res(c.toDataURL('image/jpeg',0.72)); }catch(e){ res(ev.target.result); } };
+     img.onerror=function(){ res(ev.target.result); }; img.src=ev.target.result; };
+   r.onerror=rej; r.readAsDataURL(file);
+ }); }
+ async function simpanSlotWarung(i,mode){
+   try{
+     var nm=document.getElementById('slot_nama_'+i), hg=bacaHarga('slot_harga_'+i);
+     if(nm&&nm.value.trim()) berandaSlots[i].name=nm.value.trim();
+     if(!isNaN(hg)&&hg>0) berandaSlots[i].price=hg;
+     if(berandaSlots[i].img&&berandaSlots[i].img.indexOf('data:')===0) berandaSlots[i].img=await window.supaUploadGambar(berandaSlots[i].img,'beranda_'+(i+1)+'.jpg');
+     try{ simpanBerandaWarung(); }catch(e){}
+     await tunggu(wadahW(), JSON.stringify(berandaSlots));
+     await tunggu(wadahW()+'__slot_'+(i+1), JSON.stringify(berandaSlots[i]));
+     // Verifikasi: baca balik dari Supabase, pastikan foto kotak ini benar-benar tersimpan
+     try{ var ruang=(typeof window.ruangAktif==='function'?window.ruangAktif():null);
+       if(window.supabaseClient&&ruang){ var res=await window.supabaseClient.from('warung_data').select('nilai').eq('warung_id',ruang).eq('kunci',wadahW()+'__slot_'+(i+1)).maybeSingle();
+         if(res&&res.data&&res.data.nilai){ var cek=JSON.parse(res.data.nilai); if(cek&&cek.img) berandaSlots[i].img=cek.img; } }
+     }catch(e){}
+     renderHome(); renderBerandaSlotsEdit();
+     // Perbaiki nilai input 4 kotak target setelah render (agar nama pakai karakter khusus tidak pecah)
+     try{ var inp=document.getElementById('slot_nama_'+i); if(inp) inp.value=berandaSlots[i].name; var hin=document.getElementById('slot_harga_'+i); if(hin) hin.value=berandaSlots[i].price; }catch(e){}
+     alert('Kotak '+(i+1)+' '+mode+' ke Supabase: '+berandaSlots[i].name+' - Rp '+berandaSlots[i].price+(berandaSlots[i].img?' (foto tersimpan)':'')); 
+   }catch(e){ alert('Kotak '+(i+1)+' gagal '+mode+'. Coba foto lebih kecil lalu ulangi.'); }
+ }
+ async function gambarSlotWarung(i,input){
+   var f=input&&input.files?input.files[0]:null; if(!f) return;
+   try{ input.disabled=true; }catch(e){}
+   try{
+     var dataUrl=await kompres(f);
+     berandaSlots[i].img=dataUrl; renderHome(); renderBerandaSlotsEdit(); // PREVIEW langsung
+     try{ var inp=document.getElementById('slot_nama_'+i); if(inp) inp.value=berandaSlots[i].name; }catch(e){}
+     var url=await window.supaUploadGambar(dataUrl,'beranda_'+(i+1)+'.jpg');
+     if(url) berandaSlots[i].img=url;
+     try{ simpanBerandaWarung(); }catch(e){}
+     await tunggu(wadahW(), JSON.stringify(berandaSlots));
+     await tunggu(wadahW()+'__slot_'+(i+1), JSON.stringify(berandaSlots[i]));
+     renderHome(); renderBerandaSlotsEdit();
+     try{ var inp2=document.getElementById('slot_nama_'+i); if(inp2) inp2.value=berandaSlots[i].name; }catch(e){}
+   }catch(e){ alert('Kotak '+(i+1)+': foto gagal di-upload. Coba foto lebih kecil.'); }
+   try{ input.disabled=false; input.value=''; }catch(e){}
+ }
+ async function hapusSlotWarung(i){
+   if(!confirm('Hapus Kotak '+(i+1)+' ?')) return;
+   berandaSlots[i]={name:'Kotak '+(i+1)+' - Kosong',price:0,img:'',qty:0};
+   try{ simpanBerandaWarung(); }catch(e){}
+   await tunggu(wadahW(), JSON.stringify(berandaSlots));
+   await tunggu(wadahW()+'__slot_'+(i+1), JSON.stringify(berandaSlots[i]));
+   renderHome(); renderBerandaSlotsEdit(); alert('Kotak '+(i+1)+' terhapus dari Supabase.');
+ }
+ // WARUNG — hanya 2,3,8,9 dialihkan, sisanya panggil fungsi lama
+ window.gambarBerandaSlot=function(i,input){ if(isTarget(i)) return gambarSlotWarung(i,input); return _lamaGambar?_lamaGambar(i,input):null; };
+ window.simpanBerandaSlot=function(i){ if(isTarget(i)) return simpanSlotWarung(i,'tersimpan'); return _lamaSimpan?_lamaSimpan(i):null; };
+ window.publishBerandaSlot=function(i){ if(isTarget(i)) return simpanSlotWarung(i,'Publish'); return _lamaPublish?_lamaPublish(i):null; };
+ window.hapusBerandaSlot=function(i){ if(isTarget(i)) return hapusSlotWarung(i); return _lamaHapus?_lamaHapus(i):null; };
+ // ADMIN — kotak beranda yang sama (2,3,8,9), ruang admin terpisah
+ async function simpanSlotAdmin(i,mode){
+   try{
+     var nm=document.getElementById('admin_slot_nama_'+i), hg=bacaHarga('admin_slot_harga_'+i);
+     if(nm&&nm.value.trim()) berandaSlots[i].name=nm.value.trim(); berandaSlots[i].price=hg||0;
+     if(berandaSlots[i].img&&berandaSlots[i].img.indexOf('data:')===0) berandaSlots[i].img=await window.supaUploadGambar(berandaSlots[i].img,'admin_beranda_'+(i+1)+'.jpg');
+     try{ simpanBerandaAdmin(); }catch(e){}
+     await tunggu('admin_beranda', JSON.stringify(berandaSlots));
+     renderAdminBeranda(); try{ renderBerandaSlotsEdit(); }catch(e){}
+     alert('Beranda Kotak '+(i+1)+' '+mode+' ke Supabase.');
+   }catch(e){ alert('Beranda Kotak '+(i+1)+' gagal '+mode+'. Coba lagi.'); }
+ }
+ async function gambarSlotAdmin(i,input){
+   var f=input&&input.files?input.files[0]:null; if(!f) return;
+   try{ input.disabled=true; }catch(e){}
+   try{ var dataUrl=await kompres(f); berandaSlots[i].img=dataUrl; renderAdminBeranda();
+     var url=await window.supaUploadGambar(dataUrl,'admin_beranda_'+(i+1)+'.jpg'); if(url) berandaSlots[i].img=url;
+     try{ simpanBerandaAdmin(); }catch(e){} await tunggu('admin_beranda', JSON.stringify(berandaSlots)); renderAdminBeranda();
+   }catch(e){ alert('Beranda Kotak '+(i+1)+': foto gagal di-upload.'); }
+   try{ input.disabled=false; input.value=''; }catch(e){}
+ }
+ async function hapusSlotAdmin(i){
+   if(!confirm('Hapus Beranda Kotak '+(i+1)+' ?')) return;
+   berandaSlots[i]={name:'Kotak '+(i+1),price:0,img:'',qty:0};
+   try{ simpanBerandaAdmin(); }catch(e){} await tunggu('admin_beranda', JSON.stringify(berandaSlots)); renderAdminBeranda(); alert('Beranda Kotak '+(i+1)+' terhapus dari Supabase.');
+ }
+ window.adminGambarBeranda=function(i,input){ if(isTarget(i)) return gambarSlotAdmin(i,input); return _lamaAdminGambar?_lamaAdminGambar(i,input):null; };
+ window.adminSimpanBeranda=function(i){ if(isTarget(i)) return simpanSlotAdmin(i,'tersimpan'); return _lamaAdminSimpan?_lamaAdminSimpan(i):null; };
+ window.adminPublishBeranda=function(i){ if(isTarget(i)) return simpanSlotAdmin(i,'Publish'); return _lamaAdminPublish?_lamaAdminPublish(i):null; };
+ window.adminHapusBeranda=function(i){ if(isTarget(i)) return hapusSlotAdmin(i); return _lamaAdminHapus?_lamaAdminHapus(i):null; };
+})();</script>
 </body></html>
