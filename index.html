@@ -162,7 +162,7 @@ loadBerandaSlots(); renderHome(); renderCats(); renderBerandaSlotsEdit(); try{ r
       await window.supabaseClient.from("warung_data").upsert({warung_id: wid(), kunci: kunci, nilai: val}, {onConflict:"warung_id,kunci"});
     }catch(e){ console.log("supaSaveDB", e); }
   };
-  // 9. Storage: coba upload file ke bucket warung-madura, kalau bucket belum ada tetap tersimpan di Database
+  // 9. Storage: coba upload file ke bucket WARUNG-MADURA-MEDIA, kalau bucket belum ada tetap tersimpan di Database
   window.supaUploadStorage = async function(namaFile, dataUrl){
     try{
       if(!window.supabaseClient || !dataUrl || dataUrl.indexOf("data:")!==0) return null;
@@ -170,9 +170,9 @@ loadBerandaSlots(); renderHome(); renderCats(); renderBerandaSlotsEdit(); try{ r
       var bin = atob(parts[1]); var arr = new Uint8Array(bin.length); for(var i=0;i<bin.length;i++) arr[i]=bin.charCodeAt(i);
       var blob = new Blob([arr], {type: mime});
       var path = wid() + "/" + Date.now() + "_" + namaFile;
-      var res = await window.supabaseClient.storage.from("warung-madura").upload(path, blob, {upsert:true, contentType: mime});
+      var res = await window.supabaseClient.storage.from("WARUNG-MADURA-MEDIA").upload(path, blob, {upsert:true, contentType: mime});
       if(res.error) return null;
-      var pub = window.supabaseClient.storage.from("warung-madura").getPublicUrl(path);
+      var pub = window.supabaseClient.storage.from("WARUNG-MADURA-MEDIA").getPublicUrl(path);
       return pub.data.publicUrl || null;
     }catch(e){ return null; }
   };
@@ -327,8 +327,8 @@ loadBerandaSlots(); renderHome(); renderCats(); renderBerandaSlotsEdit(); try{ r
         var bin=atob(parts[1]); var arr=new Uint8Array(bin.length); for(var i=0;i<bin.length;i++) arr[i]=bin.charCodeAt(i);
         var ruang=(typeof ruangAktif==='function'?ruangAktif():'admin').replace(/[^a-z0-9@._|-]/g,'_');
         var path=ruang+'/'+Date.now()+'_'+String(namaFile||'produk.jpg').replace(/[^a-z0-9._-]/gi,'_');
-        var res=await window.supabaseClient.storage.from('warung-madura').upload(path,new Blob([arr],{type:mime}),{upsert:true,contentType:mime});
-        if(!res.error){ var pub=window.supabaseClient.storage.from('warung-madura').getPublicUrl(path); url=pub.data.publicUrl||null; }
+        var res=await window.supabaseClient.storage.from('WARUNG-MADURA-MEDIA').upload(path,new Blob([arr],{type:mime}),{upsert:true,contentType:mime});
+        if(!res.error){ var pub=window.supabaseClient.storage.from('WARUNG-MADURA-MEDIA').getPublicUrl(path); url=pub.data.publicUrl||null; }
       }catch(e){}
       return url||dataUrl;
     }catch(e){ return (typeof fileAtauDataUrl==='string'?fileAtauDataUrl:null); }
@@ -450,7 +450,7 @@ loadBerandaSlots(); renderHome(); renderCats(); renderBerandaSlotsEdit(); try{ r
 <script>
 (function(){
   'use strict';
-  var DB_TABLE='warung_data', BUCKET='warung-madura';
+  var DB_TABLE='warung_data', BUCKET='WARUNG-MADURA-MEDIA';
   var cache={}, loadedPublic={};
   function el(id){return document.getElementById(id)}
   function visible(id){var e=el(id);return !!(e && e.style.display!=='none' && e.offsetParent!==null)}
