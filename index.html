@@ -19,7 +19,7 @@ input,select{width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;mar
 <div id="akunPanel" class="panel"><h3>Akun - Dashboard Pemilik Warung</h3>
 <div id="login_box"><p style="font-size:13px;color:#555">Email harus sama dengan Email yang didaftarkan pada saat Daftar Warung Baru.</p><label>Email<br><input id="akun_email" type="email" placeholder="Email yang didaftarkan saat Daftar Warung"></label><label>Password<br><div style="display:flex;gap:6px"><input id="akun_password" type="password" placeholder="Password" style="flex:1"><button onclick="toggleAkunPassword()" style="padding:10px;border:1px solid #ccc;background:#fff;border-radius:8px">👁️</button></div></label><button class="btn" onclick="loginAkunWarung()">Masuk Akun</button><p style="text-align:center;font-size:13px;margin-top:10px"><a href="#" onclick="lupaPassword();return false;" style="color:#c81e1e">Lupa Password? Konfirmasi via Email</a></p><p style="font-size:12px;color:#888;text-align:center">Password awal: 123 - bisa diubah nanti di Dashboard</p></div></div>
 <div id="dashboard_full" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:#fff;z-index:1000;overflow-y:auto;padding:10px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2 style="margin:0;font-size:16px">Dashboard AKUN WARUNG</h2><button onclick="keluarDariDashboard()" style="padding:8px 10px;background:#111;color:#fff;border:0;border-radius:8px;font-weight:bold;font-size:13px">Keluar dari Dashboard</button></div><div style="border:1px solid #ddd;border-radius:8px;padding:8px;margin-top:8px"><b style="font-size:13px">NAMA WARUNG</b><div id="tampil_nama_warung" style="font-weight:bold;margin:4px 0;font-size:13px">WARUNG MU</div><input id="edit_nama_warung" placeholder="Nama Warung" style="font-size:13px;padding:8px"><button class="btn" onclick="simpanNamaWarung()" style="font-size:13px;padding:10px">Save</button><p style="font-size:11px;color:#555">Nama ini harus sesuai dengan yang didaftarkan, karena untuk cetak Link QR Code warung.</p></div><div style="border:1px solid #ddd;border-radius:8px;padding:8px;margin-top:8px"><b style="font-size:13px">UBAH PASSWORD</b><input id="password_lama" type="password" placeholder="Password Lama - awal 123" style="font-size:13px;padding:8px"><input id="password_baru" type="password" placeholder="Password Baru" style="font-size:13px;padding:8px"><input id="password_baru2" type="password" placeholder="Ulangi Password Baru" style="font-size:13px;padding:8px"><button class="btn" onclick="ubahPassword()" style="font-size:13px;padding:10px">Ubah Password</button></div><div style="border:1px solid #ddd;border-radius:8px;padding:8px;margin-top:8px"><b style="font-size:13px">EDIT NAMA WARUNG PADA BANNER (Tulisan WARUNG MU)</b><input id="edit_nama_banner" placeholder="Tulisan di bawah WARUNG MADURA" style="font-size:13px;padding:8px"><div style="display:flex;gap:6px"><button class="btn" onclick="simpanNamaBanner()" style="font-size:13px;padding:10px">Edit / Save</button><button class="btn2" onclick="hapusNamaBanner()" style="font-size:13px;padding:10px">Delete</button></div></div><div style="border:1px solid #ddd;border-radius:8px;padding:8px;margin-top:8px"><b style="font-size:13px">EDIT Foto / Gambar Banner</b><input type="file" id="edit_banner_file" accept="image/*"><div id="banner_preview"></div><button class="btn" onclick="simpanBanner()" style="font-size:13px;padding:10px">Save</button><button class="btn2" onclick="publishBanner()" style="font-size:13px;padding:10px">Publish</button><button class="btn2" onclick="hapusBanner()" style="font-size:13px;padding:10px">Delete</button><p style="font-size:11px;color:#555">Pilih file JPG / PNG.</p></div><div style="border:1px solid #ddd;border-radius:8px;padding:8px;margin-top:8px"><b style="font-size:13px">Teks Promosi di Banner</b><input id="promo_banner" placeholder="Teks promosi" style="font-size:13px;padding:8px"><button class="btn" onclick="simpanPromosi()" style="font-size:13px;padding:10px">Save</button></div><div style="border:1px solid #ddd;border-radius:8px;padding:8px;margin-top:8px"><b style="font-size:13px">Cetak QR Code + Link Nama Warung</b><div id="qr_warung_preview" style="text-align:center"></div><div id="link_warung_preview" style="text-align:center;font-size:12px;color:#555"></div><button class="btn" onclick="cetakQRWarung()" style="font-size:13px;padding:10px">Cetak QR Code + Link Nama Warung</button></div><div style="border:1px solid #ddd;border-radius:8px;padding:8px;margin-top:8px"><b style="font-size:13px">(1) Pembayaran - Muncul di Checkout bila diisi</b><div style="display:flex;align-items:center;gap:6px;margin-top:6px"><span style="font-size:13px;min-width:110px">NO WA :</span><input id="wa_warung" placeholder="62812xxxxxxx" style="flex:1;font-size:13px;padding:8px;min-width:0"></div><div style="display:flex;align-items:center;gap:6px;margin-top:6px"><span style="font-size:13px;min-width:110px">NAMA &amp; NOMOR E-WALLET :</span><input id="ewallet_nama" placeholder="Nama E-Wallet" style="flex:1;font-size:13px;padding:8px;min-width:0"><input id="ewallet_warung" placeholder="Nomor E-Wallet" style="flex:1;font-size:13px;padding:8px;min-width:0"></div><div style="display:flex;align-items:center;gap:6px;margin-top:6px"><span style="font-size:13px;min-width:110px">NAMA BANK, ATAS NAMA :</span><input id="bank_nama" placeholder="Nama Bank" style="flex:1;font-size:13px;padding:8px;min-width:0"><input id="bank_pemilik" placeholder="Atas Nama" style="flex:1;font-size:13px;padding:8px;min-width:0"></div><div style="display:flex;align-items:center;gap:6px;margin-top:6px"><span style="font-size:13px;min-width:110px">NO REKENING :</span><input id="rekening_warung" placeholder="Nomor Rekening" style="flex:1;font-size:13px;padding:8px;min-width:0"></div><button class="btn" onclick="simpanBayar()" style="font-size:13px;padding:10px;margin-top:6px">Simpan Pembayaran &amp; WA</button><div style="margin-top:8px"><b style="font-size:13px">Upload QRIS</b><input type="file" id="qris_file" accept="image/*"><div id="qris_preview"></div><div style="display:flex;gap:6px"><button class="btn" onclick="simpanQRIS()" style="flex:1;font-size:13px;padding:10px">Save</button><button class="btn2" onclick="publishQRIS()" style="flex:1;font-size:13px;padding:10px">Publish</button><button class="btn2" onclick="hapusQRIS()" style="flex:1;font-size:13px;padding:10px">Delete</button></div><p style="font-size:11px;color:#555">Pilih file JPG / PNG.</p></div></div><div style="border:1px solid #ddd;border-radius:8px;padding:8px;margin-top:8px"><b style="font-size:13px">(2) Link Medsos - Muncul di Header bila diisi</b><div style="display:flex;align-items:center;gap:6px;margin-top:6px"><span style="font-size:13px;min-width:80px">YouTube :</span><input id="link_youtube" placeholder="https://youtube.com/@warung" style="flex:1;font-size:13px;padding:8px;min-width:0"></div><div style="display:flex;align-items:center;gap:6px;margin-top:6px"><span style="font-size:13px;min-width:80px">TikTok :</span><input id="link_tiktok" placeholder="https://tiktok.com/@warung" style="flex:1;font-size:13px;padding:8px;min-width:0"></div><div style="display:flex;align-items:center;gap:6px;margin-top:6px"><span style="font-size:13px;min-width:80px">Instagram :</span><input id="link_instagram" placeholder="https://instagram.com/warung" style="flex:1;font-size:13px;padding:8px;min-width:0"></div><div style="display:flex;align-items:center;gap:6px;margin-top:6px"><span style="font-size:13px;min-width:80px">Facebook :</span><input id="link_facebook" placeholder="https://facebook.com/warung" style="flex:1;font-size:13px;padding:8px;min-width:0"></div><button class="btn" onclick="simpanMedsos()" style="font-size:13px;padding:10px;margin-top:6px">Simpan Link Medsos</button></div><div style="border:1px solid #ddd;border-radius:8px;padding:8px;margin-top:8px"><b style="font-size:13px">(3) Edit Foto / Gambar di Beranda</b><div id="beranda_slots_edit"></div></div><div style="border:1px solid #ddd;border-radius:8px;padding:8px;margin-top:8px"><b style="font-size:13px">(4) Edit dan TAMBAH JENIS PRODUK</b><select id="edit_kategori"></select><input id="kategori_baru" placeholder="Contoh: SEMBAKO BARU" style="font-size:13px;padding:8px"><button class="btn2" onclick="tambahKategori()" style="font-size:13px;padding:10px">+ Tambah Jenis Produk</button></div><div style="border:1px solid #ddd;border-radius:8px;padding:8px;margin-top:8px"><b style="font-size:13px">(5) EDIT, TAMBAH Foto / Gambar Produk</b><select id="produk_edit_kategori" onchange="renderProdukEdit()" style="font-size:13px;padding:8px;width:100%"></select><button class="btn2" onclick="tambahProdukSlot()" style="font-size:13px;padding:10px;margin-top:6px">+ Tambah Produk</button><div id="produk_list_akun" style="margin-top:6px"></div></div></div>
-<div id="menuArtikel" class="panel"><button onclick="kembaliDariMenu()">← Kembali</button><h3>Artikel</h3><div id="artikel_list" style="margin-top:8px"></div></div> <div id="menuVideo" class="panel"><button onclick="kembaliDariMenu()">← Kembali</button><h3>Video</h3><div id="video_medsos_list" style="margin-top:8px"></div></div> <div id="menuDaftar" class="panel"><button onclick="kembaliDariMenu()">← Kembali</button><h3>Daftar Warung Baru</h3><input id="daftar_nama_warung" placeholder="Nama Warung" style="font-size:13px;padding:8px"><input id="daftar_email" placeholder="Email" style="font-size:13px;padding:8px"><label style="font-size:13px">Pilih Layanan Aplikasi<br><select id="daftar_layanan" style="font-size:13px;padding:8px;width:100%"><option>Free 14 hari</option><option>1 bulan - Rp 49.000,-</option><option>3 bulan - Rp 147.000,-</option><option>6 bulan - Rp 294.000,-</option><option>12 bulan - Rp 490.000,-</option></select></label><label style="font-size:13px">Pilih Pembayaran<br><select id="daftar_bayar" onchange="tampilBayarDaftar()" style="font-size:13px;padding:8px;width:100%"><option>E-Wallet</option><option>Transfer</option><option>QRIS</option></select></label><div id="daftar_bayar_detail" style="display:none;border:1px solid #eee;border-radius:8px;padding:10px;margin-top:8px;font-size:13px"></div><button class="btn" onclick="daftarWarungBaru()" style="font-size:13px;padding:10px;margin-top:6px">Daftar</button><div id="daftar_info" style="font-size:13px;margin-top:8px"></div></div> <div id="menuLayanan" class="panel"><button onclick="kembaliDariMenu()">← Kembali</button><h3>Pilih Layanan Aplikasi</h3><div style="border:1px solid #ddd;border-radius:8px;padding:8px;font-size:13px"><div style="padding:6px 0;border-bottom:1px solid #eee">FREE 14 hari</div><div style="padding:6px 0;border-bottom:1px solid #eee">1 bulan - Rp 49.000,-</div><div style="padding:6px 0;border-bottom:1px solid #eee">3 bulan - Rp 147.000,-</div><div style="padding:6px 0;border-bottom:1px solid #eee">6 bulan - Rp 294.000,-</div><div style="padding:6px 0">12 bulan - Rp 490.000,-</div></div><label style="font-size:13px">Pilih Layanan<br><select id="layanan_pilih" style="font-size:13px;padding:8px;width:100%"><option>Free 14 hari</option><option>1 bulan - Rp 49.000,-</option><option>3 bulan - Rp 147.000,-</option><option>6 bulan - Rp 294.000,-</option><option>12 bulan - Rp 490.000,-</option></select></label><label style="font-size:13px">Pilih Pembayaran<br><select id="layanan_bayar" onchange="tampilBayarLayanan()" style="font-size:13px;padding:8px;width:100%"><option>E-Wallet</option><option>Transfer</option><option>QRIS</option></select></label><div id="layanan_bayar_detail" style="display:none;border:1px solid #eee;border-radius:8px;padding:10px;margin-top:8px;font-size:13px"></div><button class="btn" onclick="aktifkanLayanan()" style="font-size:13px;padding:10px;margin-top:6px">AKTIFKAN</button></div> <div id="menuAdmin" class="panel"><button onclick="kembaliDariMenu()">← Kembali</button><div id="admin_kunci_wrap" style="border:1px solid #ddd;border-radius:8px;padding:8px"><b style="font-size:13px">🔑 Kunci Admin</b><div style="display:flex;gap:6px;margin-top:6px"><input id="admin_kunci" type="password" placeholder="Nomor Kunci" style="flex:1;font-size:13px;padding:8px"><button onclick="toggleAdminKunciMata()" style="padding:8px">👁</button></div><button class="btn" onclick="bukaKunciAdmin()" style="font-size:13px;padding:10px;margin-top:6px">Buka Kunci</button></div><div id="admin_login_wrap" style="display:none;border:1px solid #ddd;border-radius:8px;padding:8px;margin-top:8px"><b style="font-size:13px">Login Admin Aplikasi</b><input id="admin_email" placeholder="E-mail" style="font-size:13px;padding:8px;margin-top:6px"><div style="display:flex;gap:6px"><input id="admin_password" type="password" placeholder="Password" style="flex:1;font-size:13px;padding:8px"><button onclick="toggleAdminPasswordMata()" style="padding:8px">👁</button></div><button class="btn" onclick="loginAdminAplikasi()" style="font-size:13px;padding:10px;margin-top:6px">Login</button></div><div id="admin_dashboard_wrap" style="display:none"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px"><h3 style="margin:0;font-size:15px">Dashboard Admin Aplikasi</h3><button onclick="keluarAdminAplikasi()" style="padding:8px 10px;background:#111;color:#fff;border:0;border-radius:8px;font-weight:bold;font-size:12px">Keluar dari Dashboard</button></div><div style="border:1px solid #ddd;border-radius:8px;padding:8px;margin-top:8px"><b style="font-size:13px">(1) Daftar Warung</b><div id="admin_list" style="overflow-x:auto;margin-top:6px"></div></div><div style="border:1px solid #ddd;border-radius:8px;padding:8px;margin-top:8px"><b style="font-size:13px">(2) Pembayaran Admin - Terhubung ke Layanan Aplikasi</b><div style="display:flex;align-items:center;gap:6px;margin-top:6px"><span style="font-size:13px;min-width:110px">NO WA ADMIN :</span><input id="admin_wa" placeholder="62812xxxxxxx" style="flex:1;font-size:13px;padding:8px;min-width:0"></div><div style="display:flex;align-items:center;gap:6px;margin-top:6px"><span style="font-size:13px;min-width:110px">NAMA &amp; NOMOR E-WALLET :</span><input id="admin_ewallet_nama" placeholder="Nama E-Wallet" style="flex:1;font-size:13px;padding:8px;min-width:0"><input id="admin_ewallet_nomor" placeholder="Nomor E-Wallet" style="flex:1;font-size:13px;padding:8px;min-width:0"></div><div style="display:flex;align-items:center;gap:6px;margin-top:6px"><span style="font-size:13px;min-width:110px">NAMA BANK, ATAS NAMA :</span><input id="admin_bank_nama" placeholder="Nama Bank" style="flex:1;font-size:13px;padding:8px;min-width:0"><input id="admin_bank_pemilik" placeholder="Atas Nama" style="flex:1;font-size:13px;padding:8px;min-width:0"></div><div style="display:flex;align-items:center;gap:6px;margin-top:6px"><span style="font-size:13px;min-width:110px">NO REKENING :</span><input id="admin_rekening" placeholder="Nomor Rekening" style="flex:1;font-size:13px;padding:8px;min-width:0"></div><button class="btn" onclick="simpanAdminBayar()" style="font-size:13px;padding:10px;margin-top:6px">Simpan Pembayaran Admin</button><div style="margin-top:8px"><b style="font-size:13px">Upload QRIS Admin</b><input type="file" id="admin_qris_file" accept="image/*"><div id="admin_qris_preview"></div><div style="display:flex;gap:6px"><button class="btn" onclick="simpanQRISAdmin()" style="flex:1;font-size:13px;padding:10px">Save</button><button class="btn2" onclick="publishQRISAdmin()" style="flex:1;font-size:13px;padding:10px">Publish</button><button class="btn2" onclick="hapusQRISAdmin()" style="flex:1;font-size:13px;padding:10px">Delete</button></div><p style="font-size:11px;color:#555">Pilih file JPG / PNG.</p></div></div><div style="border:1px solid #ddd;border-radius:8px;padding:8px;margin-top:8px"><b style="font-size:13px">(3) Edit Foto / Gambar di Beranda</b><div id="admin_beranda_slots_edit"></div></div><div style="border:1px solid #ddd;border-radius:8px;padding:8px;margin-top:8px"><b style="font-size:13px">(4) Link Media Sosial - Terhubung ke Video di Menu Garis Tiga</b><p style="font-size:11px;color:#555">Isi link di sini, lalu akan muncul di tulisan Video di menu Garis Tiga.</p><div style="display:flex;align-items:center;gap:6px;margin-top:6px"><span style="font-size:13px;min-width:80px">YouTube :</span><input id="admin_link_youtube" placeholder="https://youtube.com/@warungmadura" style="flex:1;font-size:13px;padding:8px;min-width:0"></div><div style="display:flex;align-items:center;gap:6px;margin-top:6px"><span style="font-size:13px;min-width:80px">TikTok :</span><input id="admin_link_tiktok" placeholder="https://tiktok.com/@warungmadura" style="flex:1;font-size:13px;padding:8px;min-width:0"></div><div style="display:flex;align-items:center;gap:6px;margin-top:6px"><span style="font-size:13px;min-width:80px">Instagram :</span><input id="admin_link_instagram" placeholder="https://instagram.com/warungmadura" style="flex:1;font-size:13px;padding:8px;min-width:0"></div><div style="display:flex;align-items:center;gap:6px;margin-top:6px"><span style="font-size:13px;min-width:80px">Facebook :</span><input id="admin_link_facebook" placeholder="https://facebook.com/warungmadura" style="flex:1;font-size:13px;padding:8px;min-width:0"></div><button class="btn" onclick="simpanAdminMedsos()" style="font-size:13px;padding:10px;margin-top:6px">Simpan Link Media Sosial</button></div><div style="border:1px solid #ddd;border-radius:8px;padding:8px;margin-top:8px"><b style="font-size:13px">(5) Artikel - Terhubung ke Artikel di Menu Garis Tiga</b><p style="font-size:11px;color:#555">Isi judul dan isi artikel di sini, lalu akan muncul di tulisan Artikel di menu Garis Tiga.</p><input id="admin_artikel_judul" placeholder="Judul Artikel" style="font-size:13px;padding:8px;margin-top:6px"><textarea id="admin_artikel_isi" placeholder="Isi Artikel" rows="4" style="width:100%;padding:8px;border:1px solid #ccc;border-radius:8px;margin:4px 0;font-size:13px;font-family:Arial,sans-serif"></textarea><button class="btn" onclick="simpanArtikelAdmin()" style="font-size:13px;padding:10px;margin-top:6px">Simpan Artikel</button><div id="admin_artikel_list" style="margin-top:8px"></div></div></div></div> 
+<div id="menuArtikel" class="panel"><button onclick="kembaliDariMenu()">← Kembali</button><h3>Artikel</h3><div id="artikel_list" style="margin-top:8px"></div></div> <div id="menuVideo" class="panel"><button onclick="kembaliDariMenu()">← Kembali</button><h3>Video</h3><div id="video_medsos_list" style="margin-top:8px"></div></div> <div id="menuDaftar" class="panel"><button onclick="kembaliDariMenu()">← Kembali</button><h3>Daftar Warung Baru</h3><input id="daftar_nama_warung" placeholder="Nama Warung" style="font-size:13px;padding:8px"><input id="daftar_email" placeholder="Email" style="font-size:13px;padding:8px"><label style="font-size:13px">Pilih Layanan Aplikasi<br><select id="daftar_layanan" style="font-size:13px;padding:8px;width:100%"><option value="">-- Pilih Layanan --</option><option>Free 14 hari</option><option>1 bulan - Rp 49.000,-</option><option>3 bulan - Rp 147.000,-</option><option>6 bulan - Rp 294.000,-</option><option>12 bulan - Rp 490.000,-</option></select></label><label style="font-size:13px">Pilih Pembayaran<br><select id="daftar_bayar" onchange="tampilBayarDaftar()" style="font-size:13px;padding:8px;width:100%"><option value="">-- Pilih Pembayaran --</option><option>E-Wallet</option><option>Transfer</option><option>QRIS</option></select></label><div id="daftar_bayar_detail" style="display:none;border:1px solid #eee;border-radius:8px;padding:10px;margin-top:8px;font-size:13px"></div><button class="btn" onclick="daftarWarungBaru()" style="font-size:13px;padding:10px;margin-top:6px">Daftar</button><div id="daftar_info" style="font-size:13px;margin-top:8px"></div></div> <div id="menuLayanan" class="panel"><button onclick="kembaliDariMenu()">← Kembali</button><h3>Pilih Layanan Aplikasi</h3><div style="border:1px solid #ddd;border-radius:8px;padding:8px;font-size:13px"><div style="padding:6px 0;border-bottom:1px solid #eee">FREE 14 hari</div><div style="padding:6px 0;border-bottom:1px solid #eee">1 bulan - Rp 49.000,-</div><div style="padding:6px 0;border-bottom:1px solid #eee">3 bulan - Rp 147.000,-</div><div style="padding:6px 0;border-bottom:1px solid #eee">6 bulan - Rp 294.000,-</div><div style="padding:6px 0">12 bulan - Rp 490.000,-</div></div><label style="font-size:13px">Pilih Layanan<br><select id="layanan_pilih" style="font-size:13px;padding:8px;width:100%"><option value="">-- Pilih Layanan --</option><option>Free 14 hari</option><option>1 bulan - Rp 49.000,-</option><option>3 bulan - Rp 147.000,-</option><option>6 bulan - Rp 294.000,-</option><option>12 bulan - Rp 490.000,-</option></select></label><label style="font-size:13px">Pilih Pembayaran<br><select id="layanan_bayar" onchange="tampilBayarLayanan()" style="font-size:13px;padding:8px;width:100%"><option value="">-- Pilih Pembayaran --</option><option>E-Wallet</option><option>Transfer</option><option>QRIS</option></select></label><div id="layanan_bayar_detail" style="display:none;border:1px solid #eee;border-radius:8px;padding:10px;margin-top:8px;font-size:13px"></div><button class="btn" onclick="aktifkanLayanan()" style="font-size:13px;padding:10px;margin-top:6px">AKTIFKAN</button></div> <div id="menuAdmin" class="panel"><button onclick="kembaliDariMenu()">← Kembali</button><div id="admin_kunci_wrap" style="border:1px solid #ddd;border-radius:8px;padding:8px"><b style="font-size:13px">🔑 Kunci Admin</b><div style="display:flex;gap:6px;margin-top:6px"><input id="admin_kunci" type="password" placeholder="Nomor Kunci" style="flex:1;font-size:13px;padding:8px"><button onclick="toggleAdminKunciMata()" style="padding:8px">👁</button></div><button class="btn" onclick="bukaKunciAdmin()" style="font-size:13px;padding:10px;margin-top:6px">Buka Kunci</button></div><div id="admin_login_wrap" style="display:none;border:1px solid #ddd;border-radius:8px;padding:8px;margin-top:8px"><b style="font-size:13px">Login Admin Aplikasi</b><input id="admin_email" placeholder="E-mail" style="font-size:13px;padding:8px;margin-top:6px"><div style="display:flex;gap:6px"><input id="admin_password" type="password" placeholder="Password" style="flex:1;font-size:13px;padding:8px"><button onclick="toggleAdminPasswordMata()" style="padding:8px">👁</button></div><button class="btn" onclick="loginAdminAplikasi()" style="font-size:13px;padding:10px;margin-top:6px">Login</button></div><div id="admin_dashboard_wrap" style="display:none"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px"><h3 style="margin:0;font-size:15px">Dashboard Admin Aplikasi</h3><button onclick="keluarAdminAplikasi()" style="padding:8px 10px;background:#111;color:#fff;border:0;border-radius:8px;font-weight:bold;font-size:12px">Keluar dari Dashboard</button></div><div style="border:1px solid #ddd;border-radius:8px;padding:8px;margin-top:8px"><b style="font-size:13px">(1) Daftar Warung</b><div id="admin_list" style="overflow-x:auto;margin-top:6px"></div></div><div style="border:1px solid #ddd;border-radius:8px;padding:8px;margin-top:8px"><b style="font-size:13px">(2) Pembayaran Admin - Terhubung ke Layanan Aplikasi</b><div style="display:flex;align-items:center;gap:6px;margin-top:6px"><span style="font-size:13px;min-width:110px">NO WA ADMIN :</span><input id="admin_wa" placeholder="62812xxxxxxx" style="flex:1;font-size:13px;padding:8px;min-width:0"></div><div style="display:flex;align-items:center;gap:6px;margin-top:6px"><span style="font-size:13px;min-width:110px">NAMA &amp; NOMOR E-WALLET :</span><input id="admin_ewallet_nama" placeholder="Nama E-Wallet" style="flex:1;font-size:13px;padding:8px;min-width:0"><input id="admin_ewallet_nomor" placeholder="Nomor E-Wallet" style="flex:1;font-size:13px;padding:8px;min-width:0"></div><div style="display:flex;align-items:center;gap:6px;margin-top:6px"><span style="font-size:13px;min-width:110px">NAMA BANK, ATAS NAMA :</span><input id="admin_bank_nama" placeholder="Nama Bank" style="flex:1;font-size:13px;padding:8px;min-width:0"><input id="admin_bank_pemilik" placeholder="Atas Nama" style="flex:1;font-size:13px;padding:8px;min-width:0"></div><div style="display:flex;align-items:center;gap:6px;margin-top:6px"><span style="font-size:13px;min-width:110px">NO REKENING :</span><input id="admin_rekening" placeholder="Nomor Rekening" style="flex:1;font-size:13px;padding:8px;min-width:0"></div><button class="btn" onclick="simpanAdminBayar()" style="font-size:13px;padding:10px;margin-top:6px">Simpan Pembayaran Admin</button><div style="margin-top:8px"><b style="font-size:13px">Upload QRIS Admin</b><input type="file" id="admin_qris_file" accept="image/*"><div id="admin_qris_preview"></div><div style="display:flex;gap:6px"><button class="btn" onclick="simpanQRISAdmin()" style="flex:1;font-size:13px;padding:10px">Save</button><button class="btn2" onclick="publishQRISAdmin()" style="flex:1;font-size:13px;padding:10px">Publish</button><button class="btn2" onclick="hapusQRISAdmin()" style="flex:1;font-size:13px;padding:10px">Delete</button></div><p style="font-size:11px;color:#555">Pilih file JPG / PNG.</p></div></div><div style="border:1px solid #ddd;border-radius:8px;padding:8px;margin-top:8px"><b style="font-size:13px">(3) Edit Foto / Gambar di Beranda</b><div id="admin_beranda_slots_edit"></div></div><div style="border:1px solid #ddd;border-radius:8px;padding:8px;margin-top:8px"><b style="font-size:13px">(4) Link Media Sosial - Terhubung ke Video di Menu Garis Tiga</b><p style="font-size:11px;color:#555">Isi link di sini, lalu akan muncul di tulisan Video di menu Garis Tiga.</p><div style="display:flex;align-items:center;gap:6px;margin-top:6px"><span style="font-size:13px;min-width:80px">YouTube :</span><input id="admin_link_youtube" placeholder="https://youtube.com/@warungmadura" style="flex:1;font-size:13px;padding:8px;min-width:0"></div><div style="display:flex;align-items:center;gap:6px;margin-top:6px"><span style="font-size:13px;min-width:80px">TikTok :</span><input id="admin_link_tiktok" placeholder="https://tiktok.com/@warungmadura" style="flex:1;font-size:13px;padding:8px;min-width:0"></div><div style="display:flex;align-items:center;gap:6px;margin-top:6px"><span style="font-size:13px;min-width:80px">Instagram :</span><input id="admin_link_instagram" placeholder="https://instagram.com/warungmadura" style="flex:1;font-size:13px;padding:8px;min-width:0"></div><div style="display:flex;align-items:center;gap:6px;margin-top:6px"><span style="font-size:13px;min-width:80px">Facebook :</span><input id="admin_link_facebook" placeholder="https://facebook.com/warungmadura" style="flex:1;font-size:13px;padding:8px;min-width:0"></div><button class="btn" onclick="simpanAdminMedsos()" style="font-size:13px;padding:10px;margin-top:6px">Simpan Link Media Sosial</button></div><div style="border:1px solid #ddd;border-radius:8px;padding:8px;margin-top:8px"><b style="font-size:13px">(5) Artikel - Terhubung ke Artikel di Menu Garis Tiga</b><p style="font-size:11px;color:#555">Isi judul dan isi artikel di sini, lalu akan muncul di tulisan Artikel di menu Garis Tiga.</p><input id="admin_artikel_judul" placeholder="Judul Artikel" style="font-size:13px;padding:8px;margin-top:6px"><textarea id="admin_artikel_isi" placeholder="Isi Artikel" rows="4" style="width:100%;padding:8px;border:1px solid #ccc;border-radius:8px;margin:4px 0;font-size:13px;font-family:Arial,sans-serif"></textarea><button class="btn" onclick="simpanArtikelAdmin()" style="font-size:13px;padding:10px;margin-top:6px">Simpan Artikel</button><div id="admin_artikel_list" style="margin-top:8px"></div></div></div></div> 
 
 <footer><div class="nav"><button onclick="show('home')">🏠<br>Beranda</button><button onclick="show('kategori')">⊞<br>Kategori</button><button onclick="show('keranjang')">🛒<br>Keranjang <span id="badge">0</span><span id="bintang_keranjang" style="display:none;color:#FFD700;font-size:16px"> ★</span></button><button onclick="show('chat')">💬<br>Chat</button><button onclick="show('akun')">👤<br>Akun</button></div><div class="dev">@2026 Developer by Semesta Alam under Indonesian SSD Foundation</div></footer>
 <script>
@@ -153,7 +153,7 @@ loadBerandaSlots(); renderHome(); renderCats(); renderBerandaSlotsEdit(); try{ r
 (function(){
   // 1. Sambungan Supabase (Database + Storage)
   try{ window.supabaseClient = window.supabase.createClient("https://wnarfmeirldlhqiwlkul.supabase.co", "sb_publishable_c9CEppPQZcq0KKsqV4iDgA_TlfWoj4Z"); }catch(e){ console.log("supabase init gagal", e); }
-  function wid(){ try{ return (window._buangLocalStorage.getItem('akun_email_login')||'').toLowerCase().trim() || "warungdaus"; }catch(e){ return "warungdaus"; } }
+  function wid(){ try{ return ruangAktif(); }catch(e){ return "admin"; } }
   // 8. Database: simpan kunci->nilai ke tabel warung_data
   window.supaSaveDB = async function(kunci, nilai){
     try{
@@ -215,28 +215,30 @@ loadBerandaSlots(); renderHome(); renderCats(); renderBerandaSlotsEdit(); try{ r
 <script>
 (function(){
   // Tentukan ruang aktif dari URL + dashboard yang sedang terbuka + login
+  function idWarungDariEmail(email){
+    try{
+      var list = JSON.parse(window._buangLocalStorage.getItem('daftar_warung_baru')||'[]');
+      var f = list.find(function(w){ return String(w.email||'').toLowerCase()===String(email||'').toLowerCase(); });
+      if(f && f.id_warung) return String(f.id_warung).toLowerCase().replace(/[^a-z0-9]/g,'') || 'warungdaus';
+    }catch(e){}
+    if(String(email||'').toLowerCase()==='semestaalam2025@gmail.com') return 'warungdaus';
+    return 'warungdaus';
+  }
   function ruangAktif(){
     try{
       var path = (location.pathname||"/").toLowerCase().replace(/\/$/,"");
-      // /warungdaus, /warungabang -> warung:warungdaus
+      // URL /warungdaus -> warungdaus. URL utama / -> admin. Ini yang paling kuat, tidak boleh kalah sama login.
       var m = path.match(/\/(warung[a-z0-9]+)$/);
-      if(m) return "warung:" + m[1];
-      // Dashboard Admin sedang terbuka -> admin
+      if(m) return m[1];
+      if(path===""||path==="/"||path==="/index.html"||path==="/404.html"||path==="/warung-madura-1-5-sekat-fix.html") return "admin";
+      // Dashboard Admin terbuka -> admin
       var adm = document.getElementById('admin_dashboard_wrap');
       if(adm && adm.style.display && adm.style.display!=='none') return "admin";
-      // Dashboard Warung sedang terbuka + ada login warung -> warung:email
+      // Dashboard Warung terbuka -> id dari email login
       var dash = document.getElementById('dashboard_full');
       var email = (window._buangLocalStorage.getItem('akun_email_login')||'').toLowerCase().trim();
-      if(dash && dash.style.display && dash.style.display!=='none' && email) return "warung:" + email;
-      // Halaman utama / tanpa login -> admin (contoh Beranda Utama)
-      if(email && (path==="/" || path==="" || path==="/index.html" || path==="/404.html")) {
-        // Kalau lagi di halaman utama tapi sebelumnya login warung, jangan pakai email warung.
-        // Halaman utama milik admin, kecuali URL-nya /warung...
-        // Cek: kalau dashboard warung tidak terbuka, anggap utama = admin
-        if(!dash || !dash.style.display || dash.style.display==='none') return "admin";
-        return "warung:" + email;
-      }
-      if(email) return "warung:" + email;
+      if(dash && dash.style.display && dash.style.display!=='none' && email) return idWarungDariEmail(email);
+      // Kalau tidak ada dashboard terbuka dan bukan URL warung, itu Beranda Utama = admin
       return "admin";
     }catch(e){ return "admin"; }
   }
@@ -536,7 +538,7 @@ loadBerandaSlots(); renderHome(); renderCats(); renderBerandaSlotsEdit(); try{ r
     var safeName=String(namaFile||'').replace(/[^a-z0-9._-]/gi,'_');
     if(!safeName) safeName='gambar_'+(index+1)+'.jpg';
     var folder=sc.id.replace(/[^a-z0-9_-]/gi,'_');
-    var path=folder+'/media/'+Date.now()+'_'+safeName;
+    var path=ruangAktif()+'/'+folder.replace(/^admin\/|^warung[a-z0-9]+\//,'')+'/media/'+Date.now()+'_'+safeName;
     var up=await window.supabaseClient.storage.from(BUCKET).upload(path,new Blob([bytes],{type:mime}),{upsert:false,contentType:mime,cacheControl:'3600'});
     if(up.error) throw new Error('Upload Storage gagal: '+up.error.message);
     var pub=window.supabaseClient.storage.from(BUCKET).getPublicUrl(path);
@@ -649,6 +651,483 @@ loadBerandaSlots(); renderHome(); renderCats(); renderBerandaSlotsEdit(); try{ r
     try{ if(typeof _origAdminHapus==="function") _origAdminHapus(i); }catch(e){}
   };
   // Chat Mbak Madu JANGAN DIUBAH - script ini tidak menyentuh chat
+})();
+</script>
+
+<!-- FIX 1-5 WARUNG MADURA - hanya tambah di akhir, fungsi lama dibungkus bukan ditimpa isinya -->
+<script>
+(function(){
+  // ===== 5) Store nyata + Supabase, bukan shim kosong =====
+  var MEM = {};
+  try{ // salin apa pun yang masih bisa dibaca dari shim lama (biasanya kosong)
+    if(window._buangLocalStorage && window._buangLocalStorage._mem) MEM = window._buangLocalStorage._mem;
+  }catch(e){}
+  function ruangAdmin(){ return 'admin'; }
+  function normalisasiWarungId(id){
+    try{
+      var s=String(id||'').toLowerCase().trim();
+      if(!s) return 'admin';
+      if(s.indexOf('warung:')===0) s=s.slice(7);
+      if(s.indexOf('warungwarung')===0) s=s.replace(/^warungwarung/,'warung');
+      if(s.indexOf('@')!==-1){ return idWarungDariEmail(s); }
+      if(s==='admin') return 'admin';
+      if(s.indexOf('warung')===0) return s.replace(/[^a-z0-9]/g,'');
+      return s.replace(/[^a-z0-9]/g,'')||'admin';
+    }catch(e){ return 'admin'; }
+  }
+  async function supaGet(warung_id, kunci){ warung_id=normalisasiWarungId(warung_id);
+    try{
+      if(!window.supabaseClient) return null;
+      var r = await window.supabaseClient.from('warung_data').select('nilai').eq('warung_id', warung_id).eq('kunci', kunci).maybeSingle();
+      if(r && r.data) return r.data.nilai;
+    }catch(e){}
+    return null;
+  }
+  async function supaSet(warung_id, kunci, nilai){ warung_id=normalisasiWarungId(warung_id);
+    try{
+      if(!window.supabaseClient) return;
+      var v = (typeof nilai==='string')?nilai:JSON.stringify(nilai);
+      await window.supabaseClient.from('warung_data').upsert({warung_id:warung_id, kunci:kunci, nilai:v},{onConflict:'warung_id,kunci'});
+    }catch(e){}
+  }
+  function ruangSekarang(){
+    try{ if(typeof window.ruangAktif==='function') return window.ruangAktif(); }catch(e){}
+    return 'admin';
+  }
+  // Ganti shim kosong dengan store yang beneran nyimpen + nyambung Supabase
+  var store = {
+    _mem: MEM,
+    getItem: function(k){ try{ return (k in MEM)? MEM[k] : null; }catch(e){ return null; } },
+    setItem: function(k,v){
+      try{ MEM[k]=String(v); }catch(e){}
+      // simpan ke Supabase pakai ruang yang sedang aktif (admin / warung)
+      try{ supaSet(ruangSekarang(), k, String(v)); }catch(e){}
+      // daftar warung + data admin SELALU juga disimpan di ruang admin, biar kebaca di DAFTAR / Admin
+      try{
+        if(k==='daftar_warung_baru' || k==='admin_bayar' || k==='admin_medsos' || k==='admin_artikel' || k==='admin_qris_img') supaSet('admin', k, String(v));
+      }catch(e){}
+    },
+    removeItem: function(k){ try{ delete MEM[k]; }catch(e){} try{ supaSet(ruangSekarang(), k, ''); }catch(e){} },
+    clear: function(){ MEM={}; },
+    key: function(i){ try{ return Object.keys(MEM)[i]||null; }catch(e){ return null; } },
+    get length(){ try{ return Object.keys(MEM).length; }catch(e){ return 0; } }
+  };
+  window._buangLocalStorage = store;
+  window._WM_MEM = MEM;
+  window._wmSupaGet = supaGet;
+  window._wmSupaSet = supaSet;
+
+  function slugWarung(nama){
+    var bersih = String(nama||'').toLowerCase().replace(/[^a-z0-9]+/g,'');
+    if(!bersih) return 'warungdaus';
+    if(bersih.indexOf('warung')===0) return bersih; // kalau sudah warungdaus, jangan jadi warungwarungdaus
+    return 'warung'+bersih;
+  }
+  // Perbaiki data lama yang sudah terlanjur warungwarungdaus
+  function perbaikiIdGanda(list){
+    try{ list.forEach(function(w){ if(w.id_warung && w.id_warung.indexOf('warungwarung')===0){ w.id_warung = w.id_warung.replace(/^warungwarung/,'warung'); } }); }catch(e){}
+    return list;
+  }
+  function fmtTgl(iso){
+    try{ var d = iso? new Date(iso): new Date(); return d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear(); }catch(e){ return '-'; }
+  }
+  function hitungBerakhir2(masuk_iso, layanan){
+    try{
+      var d = masuk_iso? new Date(masuk_iso): new Date();
+      if(!layanan) return '-';
+      if(layanan.indexOf('Free')!==-1 || layanan.indexOf('14 hari')!==-1) d.setDate(d.getDate()+14);
+      else if(layanan.indexOf('1 bulan')!==-1) d.setMonth(d.getMonth()+1);
+      else if(layanan.indexOf('3 bulan')!==-1) d.setMonth(d.getMonth()+3);
+      else if(layanan.indexOf('6 bulan')!==-1) d.setMonth(d.getMonth()+6);
+      else if(layanan.indexOf('12 bulan')!==-1) d.setMonth(d.getMonth()+12);
+      return d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear();
+    }catch(e){ return '-'; }
+  }
+  function bacaDaftar(){
+    try{
+      var raw = store.getItem('daftar_warung_baru')||'[]';
+      var arr = JSON.parse(raw);
+      if(!Array.isArray(arr)) return [];
+      return arr;
+    }catch(e){ return []; }
+  }
+  function tulisDaftar(arr){
+    try{
+      store.setItem('daftar_warung_baru', JSON.stringify(arr));
+      // pastikan daftarWarungList global ikut keupdate
+      try{ window.daftarWarungList = arr; }catch(e){}
+      try{ if(typeof daftarWarungList!=='undefined') daftarWarungList = arr; }catch(e){}
+    }catch(e){}
+  }
+  // Muat data Admin + Daftar dari Supabase saat buka (biar HP lain sama)
+  async function muatDariSupabase(){
+    try{
+      var d = await supaGet('admin','daftar_warung_baru');
+      if(d){ try{ var _arr=JSON.parse(d); _arr=perbaikiIdGanda(_arr); d=JSON.stringify(_arr); }catch(e){} }
+      if(d && !store.getItem('daftar_warung_baru')) store._mem['daftar_warung_baru']=d;
+      if(d){ try{ var a=JSON.parse(d); if(Array.isArray(a) && a.length){ window.daftarWarungList=a; } }catch(e){} }
+      var keys=['admin_bayar','admin_medsos','admin_artikel','admin_qris_img'];
+      for(var i=0;i<keys.length;i++){
+        var v = await supaGet('admin', keys[i]);
+        if(v && !store.getItem(keys[i])) store._mem[keys[i]]=v;
+      }
+      try{ if(typeof renderAdminList==='function') renderAdminList(); }catch(e){}
+      try{ if(typeof renderArtikel==='function') renderArtikel(); }catch(e){}
+      try{ if(typeof renderVideoMedsos==='function') renderVideoMedsos(); }catch(e){}
+    }catch(e){}
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', muatDariSupabase); else setTimeout(muatDariSupabase, 300);
+
+  // ===== 1) DAFTAR: tambah WA + Password, email sama dengan AKUN warung =====
+  function tambahFieldDaftar(){
+    // DIBUANG - sesuai perintah: jangan nambah No WA + Password di form Daftar.
+    // Form Daftar tetap asli: Nama + Email + Layanan + Pembayaran.
+    // Hapus kalau ada sisa dari versi sebelumnya.
+    try{ var a=document.getElementById('daftar_wa'); if(a) a.remove(); }catch(e){}
+    try{ var b=document.getElementById('daftar_password'); if(b) b.remove(); }catch(e){}
+    return;
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', tambahFieldDaftar); else setTimeout(tambahFieldDaftar, 200);
+  // Kalau menu Daftar dibuka, pastikan field WA+Password ada
+  var _oldBuka = window.bukaMenuItem;
+  window.bukaMenuItem = function(nama){
+    try{ if(_oldBuka) _oldBuka(nama); }catch(e){}
+    try{ if(nama==='daftar'){ tambahFieldDaftar(); var dl=document.getElementById('daftar_layanan'); if(dl) dl.value=''; var db=document.getElementById('daftar_bayar'); if(db) db.value=''; var dd2=document.getElementById('daftar_bayar_detail'); if(dd2){ dd2.style.display='none'; dd2.innerHTML=''; } var di=document.getElementById('daftar_info'); if(di) di.textContent=''; } }catch(e){}
+    try{ if(nama==='layanan'){ var lp=document.getElementById('layanan_pilih'); if(lp) lp.value=''; var lb=document.getElementById('layanan_bayar'); if(lb) lb.value=''; var dd=document.getElementById('layanan_bayar_detail'); if(dd){ dd.style.display='none'; dd.innerHTML=''; } } }catch(e){}
+    try{ if(nama==='admin'){ try{ muatDariSupabase(); }catch(e){} } }catch(e){}
+  };
+
+  // ===== 1+2) DAFTAR baru: simpan WA+Password+ID, lalu OTOMATIS masuk Dashboard Admin =====
+  var _origDaftar = window.daftarWarungBaru;
+  window.daftarWarungBaru = async function(){
+    try{ tambahFieldDaftar(); }catch(e){}
+    var namaEl=document.getElementById('daftar_nama_warung'), emailEl=document.getElementById('daftar_email');
+    var nama=namaEl?namaEl.value.trim():'', email=emailEl?emailEl.value.trim().toLowerCase():'';
+    // TANPA TAMBAHAN: WA kosong, Password TIDAK diambil dari Daftar.
+    // Password Akun tetap yang sudah ada di HTML asli: awal 123, bisa diubah di Dashboard Warung.
+    var wa='', pw='123';
+    if(!nama||!email){ alert('Isi Nama Warung dan Email dulu.'); return; }
+    var _dl2=document.getElementById('daftar_layanan'), _db2=document.getElementById('daftar_bayar');
+    if(!_dl2 || !_dl2.value){ alert('Pilih Layanan dulu.'); return; }
+    // GRATIS: Free 14 hari tidak perlu pilih pembayaran, langsung bisa Daftar
+    var _isGratis = _dl2.value.indexOf('Free')!==-1 || _dl2.value.indexOf('14 hari')!==-1;
+    if(!_isGratis && (!_db2 || !_db2.value)){ alert('Pilih Pembayaran dulu.'); return; }
+    var list=bacaDaftar();
+    if(list.find(function(w){ return String(w.email||'').toLowerCase()===email; })){
+      document.getElementById('daftar_info').textContent='Email ini sudah terdaftar. Tidak bisa daftar 2 kali. Gunakan Email lain atau login di Akun.';
+      return;
+    }
+    var now=new Date();
+    var idWarung=slugWarung(nama);
+    // pastikan ID unik kalau nama sama
+    if(list.find(function(w){ return w.id_warung===idWarung; })) idWarung=idWarung+String(Date.now()).slice(-4);
+    var layananEl=document.getElementById('daftar_layanan'), bayarEl=document.getElementById('daftar_bayar');
+    var layanan=layananEl?layananEl.value:'Free 14 hari'; var _gratis2 = layanan.indexOf('Free')!==-1 || layanan.indexOf('14 hari')!==-1; var bayar=_gratis2 ? 'Gratis' : (bayarEl?bayarEl.value:'');
+    var item={nama:nama, id_warung:idWarung, email:email, wa:wa, pemilik:nama, layanan:layanan, bayar:bayar, masuk:fmtTgl(now.toISOString()), masuk_iso:now.toISOString(), status:'AKTIF'};
+    list.push(item);
+    tulisDaftar(list);
+    // DIBUANG - jangan simpan password dari Daftar. Password tetap 123 dari HTML asli.
+    try{ await supaSet('admin', 'daftar_warung_baru', JSON.stringify(list)); }catch(e){}
+    try{ document.getElementById('daftar_info').textContent='Warung terdaftar: '+nama+' - ID: '+idWarung+' - '+email+' - '+layanan; }catch(e){}
+    // (2) OTOMATIS masuk Dashboard Admin - lewati kunci/login, tampilkan dashboard
+    try{
+      var menuDaftar=document.getElementById('menuDaftar'); if(menuDaftar) menuDaftar.style.display='none';
+      var menuAdmin=document.getElementById('menuAdmin'); if(menuAdmin) menuAdmin.style.display='block';
+      var kunci=document.getElementById('admin_kunci_wrap'); if(kunci) kunci.style.display='none';
+      var loginW=document.getElementById('admin_login_wrap'); if(loginW) loginW.style.display='none';
+      var dash=document.getElementById('admin_dashboard_wrap'); if(dash) dash.style.display='block';
+      try{ if(typeof loadBerandaAdmin==='function') loadBerandaAdmin(); }catch(e){}
+      try{ renderAdminListExcel(); }catch(e){ try{ renderAdminList(); }catch(e2){} }
+    }catch(e){}
+  };
+
+  // ===== 2) Tabel Admin model Excel: NAMA, ID, EMAIL, WA, MASUK, LAYANAN, MASA AKTIF, AKTIFKAN/MATIKAN/DELETE =====
+  window.renderAdminListExcel = function(){
+    var el=document.getElementById('admin_list'); if(!el) return;
+    var list=bacaDaftar();
+    // sinkronkan ke global biar fungsi AKTIFKAN/MATIKAN/DELETE lama tetap jalan
+    try{ window.daftarWarungList=list; }catch(e){}
+    if(!list.length){ el.innerHTML='<p style="font-size:12px;color:#777">Belum ada warung.</p>'; return; }
+    var html='<table style="width:100%;border-collapse:collapse;font-size:11px;min-width:900px"><tr>'
+      +'<th style="border:1px solid #ddd;padding:6px;background:#f2f2f2">NAMA WARUNG</th>'
+      +'<th style="border:1px solid #ddd;padding:6px;background:#f2f2f2">ID WARUNG</th>'
+      +'<th style="border:1px solid #ddd;padding:6px;background:#f2f2f2">EMAIL</th>'
+      +'<th style="border:1px solid #ddd;padding:6px;background:#f2f2f2">NO WA</th>'
+      +'<th style="border:1px solid #ddd;padding:6px;background:#f2f2f2">MASUK</th>'
+      +'<th style="border:1px solid #ddd;padding:6px;background:#f2f2f2">LAYANAN</th>'
+      +'<th style="border:1px solid #ddd;padding:6px;background:#f2f2f2">MASA AKTIF</th>'
+      +'<th style="border:1px solid #ddd;padding:6px;background:#f2f2f2">STATUS</th>'
+      +'<th style="border:1px solid #ddd;padding:6px;background:#f2f2f2">AKSI</th></tr>'
+      +list.map(function(w,i){
+        var masuk=w.masuk||fmtTgl(w.masuk_iso||null);
+        var berakhir=hitungBerakhir2(w.masuk_iso, w.layanan||'');
+        var idw=w.id_warung||slugWarung(w.nama||'');
+        var st=(w.status||'AKTIF').toUpperCase();
+        var isAktif = st==='AKTIF';
+        var statusHtml = isAktif
+          ? '<span style="display:inline-block;padding:4px 8px;border-radius:20px;background:#d4edda;color:#155724;font-weight:bold;font-size:11px">● AKTIF</span>'
+          : '<span style="display:inline-block;padding:4px 8px;border-radius:20px;background:#f8d7da;color:#721c24;font-weight:bold;font-size:11px">● NONAKTIF</span>';
+        var btnAktif = isAktif
+          ? '<button disabled style="font-size:10px;padding:4px;background:#ddd;color:#888;border:1px solid #ccc">AKTIFKAN ✓</button>'
+          : '<button onclick="aktifkanWarungAdmin('+i+')" style="font-size:10px;padding:4px;background:#28a745;color:#fff;border:0;font-weight:bold">AKTIFKAN</button>';
+        var btnMati = !isAktif
+          ? '<button disabled style="font-size:10px;padding:4px;background:#ddd;color:#888;border:1px solid #ccc">MATIKAN ✓</button>'
+          : '<button onclick="matikanWarungAdmin('+i+')" style="font-size:10px;padding:4px;background:#c81e1e;color:#fff;border:0;font-weight:bold">MATIKAN</button>';
+        return '<tr><td style="border:1px solid #ddd;padding:6px">'+(w.nama||'')+'</td>'
+          +'<td style="border:1px solid #ddd;padding:6px">'+idw+'</td>'
+          +'<td style="border:1px solid #ddd;padding:6px">'+(w.email||'')+'</td>'
+          +'<td style="border:1px solid #ddd;padding:6px">'+(w.wa||'')+'</td>'
+          +'<td style="border:1px solid #ddd;padding:6px">'+masuk+'</td>'
+          +'<td style="border:1px solid #ddd;padding:6px">'+(w.layanan||'')+'</td>'
+          +'<td style="border:1px solid #ddd;padding:6px">'+berakhir+'</td>'
+          +'<td style="border:1px solid #ddd;padding:6px;text-align:center">'+statusHtml+'</td>'
+          +'<td style="border:1px solid #ddd;padding:6px;white-space:nowrap">'
+          +btnAktif+' '
+          +btnMati+' '
+          +'<button onclick="hapusWarungAdmin('+i+')" style="font-size:10px;padding:4px">DELETE</button></td></tr>';
+      }).join('')+'</table>';
+    el.innerHTML=html;
+  };
+  // Pakai tabel Excel ini sebagai renderAdminList (bungkus, bukan hapus fungsi lama)
+  var _origRenderAdmin = window.renderAdminList;
+  window.renderAdminList = function(){ try{ window.renderAdminListExcel(); }catch(e){ try{ _origRenderAdmin(); }catch(e2){} } };
+  // AKTIFKAN / MATIKAN / DELETE tetap simpan ke Supabase
+  var _origAktif = window.aktifkanWarungAdmin, _origMati = window.matikanWarungAdmin, _origHapus = window.hapusWarungAdmin;
+  window.aktifkanWarungAdmin = function(i){ try{ var l=bacaDaftar(); l=perbaikiIdGanda(l); if(l[i]){ l[i].status='AKTIF'; tulisDaftar(l); alert('Warung '+(l[i].nama||'')+' sudah DIAKTIFKAN. Status sekarang: ● AKTIF (hijau). Warung bisa LOGIN lagi.'); } }catch(e){} try{ renderAdminListExcel(); }catch(e){} };
+  window.matikanWarungAdmin = function(i){ try{ var l=bacaDaftar(); l=perbaikiIdGanda(l); if(l[i]){ l[i].status='NONAKTIF'; tulisDaftar(l); alert('Warung '+(l[i].nama||'')+' sudah DIMATIKAN. Status sekarang: ● NONAKTIF (merah). Warung tidak bisa LOGIN sampai DIAKTIFKAN lagi.'); } }catch(e){} try{ renderAdminListExcel(); }catch(e){} };
+  window.hapusWarungAdmin = function(i){ try{ var l=bacaDaftar(); if(!l[i]) return; if(!confirm('Hapus warung '+(l[i].nama||'')+' ?')) return; l.splice(i,1); tulisDaftar(l); }catch(e){} try{ renderAdminListExcel(); }catch(e){} };
+
+  // ===== 1 lanjutan) LOGIN Akun Warung pakai email+password dari DAFTAR =====
+  var _origLogin = window.loginAkunWarung;
+  window.loginAkunWarung = async function(){
+    var emEl=document.getElementById('akun_email'), pwEl=document.getElementById('akun_password');
+    var em=emEl?emEl.value.trim().toLowerCase():'', pw=pwEl?pwEl.value.trim():'';
+    if(!em||!pw){ alert('Isi Email dan Password dulu. Password awal 123.'); return; }
+    // Cari di daftar - email harus sama dengan yang didaftarkan
+    var list=bacaDaftar();
+    // Kalau daftar di memori kosong, coba ambil dari Supabase admin
+    if(!list.length){ try{ var d=await supaGet('admin','daftar_warung_baru'); if(d){ list=JSON.parse(d); tulisDaftar(list); } }catch(e){} }
+    var ketemu=list.find(function(w){ return String(w.email||'').toLowerCase()===em; });
+    if(ketemu && String(ketemu.status||'AKTIF').toUpperCase()==='NONAKTIF'){
+      alert('Warung ini sedang DIMATIKAN oleh Admin. Status: NONAKTIF. Hubungi Admin untuk DIAKTIFKAN lagi.');
+      return;
+    }
+    if(ketemu){
+      // TANPA TAMBAHAN: tidak cek password dari Daftar. Password tetap 123 dari HTML asli.
+      // Login asli di bawah yang cek password 123.
+      var pwBenar='123';
+      if(pw!==pwBenar){ alert('Password salah. Password awal 123. Jika lupa, klik Lupa Password? Konfirmasi via Email.'); return; }
+      // Simpan kunci login + nama warung biar dashboard kebuka dengan data warung itu
+      try{ store._mem['akun_email_login']=em; }catch(e){}
+      try{ window._warungKunci=em; }catch(e){}
+      try{ store._mem['wm_nama_warung_'+em]=ketemu.nama; }catch(e){}
+      // Panggil login lama untuk buka dashboard (password di store lama dicek 123, jadi set dulu)
+      // TANPA TAMBAHAN: jangan set password dari Daftar.
+      // Buka dashboard langsung tanpa mengulang cek password lama yang bisa gagal
+      try{
+        var namaAwal=ketemu.nama||'WARUNG MU';
+        var e1=document.getElementById('edit_nama_warung'); if(e1) e1.value=namaAwal;
+        var e2=document.getElementById('tampil_nama_warung'); if(e2) e2.textContent=namaAwal;
+        var e3=document.getElementById('nama_warung_header'); if(e3) e3.textContent=namaAwal;
+        try{ if(typeof renderBerandaSlotsEdit==='function') renderBerandaSlotsEdit(); }catch(e){}
+        try{ if(typeof renderProdukEdit==='function') renderProdukEdit(); }catch(e){}
+        document.getElementById('dashboard_full').style.display='block';
+        try{ document.querySelector('header').style.display='none'; }catch(e){}
+        try{ document.querySelector('footer').style.display='none'; }catch(e){}
+        try{ document.getElementById('akunPanel').style.display='none'; }catch(e){}
+        return;
+      }catch(e){}
+    }
+    // Kalau belum terdaftar, pakai login lama (warung lama / WARUNG DAUS)
+    try{ if(_origLogin) return _origLogin(); }catch(e){}
+  };
+
+  // ===== 3) Pembayaran Admin -> DAFTAR + Layanan Aplikasi =====
+  // Tampilkan pembayaran Admin dari Supabase admin (bukan dari ruang warung yang kosong)
+  window.tampilBayarAdminKe = async function(elId, pilih){
+    var d=document.getElementById(elId); if(!d) return;
+    // FIX: kalau belum pilih, jangan tampilkan apa-apa
+    if(!pilih || pilih===''){
+      d.style.display='none'; d.innerHTML=''; return;
+    }
+    var bayar={}; var qris='';
+    try{
+      var raw = store.getItem('admin_bayar');
+      if(!raw) raw = await supaGet('admin','admin_bayar');
+      if(raw){ bayar=JSON.parse(raw); try{ store._mem['admin_bayar']=raw; }catch(e){} }
+    }catch(e){}
+    try{
+      qris = store.getItem('admin_qris_img')||'';
+      if(!qris) qris = await supaGet('admin','admin_qris_img')||'';
+      if(qris) try{ store._mem['admin_qris_img']=qris; }catch(e){}
+    }catch(e){}
+    d.style.display='block';
+    if(pilih==='E-Wallet'){
+      d.innerHTML='<b>Pembayaran Layanan Aplikasi - E-Wallet Admin</b><br>'+(bayar.ewallet_nama||'E-Wallet')+' - '+(bayar.ewallet_nomor||'Belum diisi - isi di Dashboard Admin');
+    } else if(pilih==='Transfer'){
+      d.innerHTML='<b>Pembayaran Layanan Aplikasi - Transfer Bank Admin</b><br>'+(bayar.bank_nama||'Bank')+' - '+(bayar.rekening||'Belum diisi - isi di Dashboard Admin')+'<br>Atas Nama: '+(bayar.bank_pemilik||'-');
+    } else if(pilih==='QRIS'){
+      d.innerHTML='<b>Pembayaran Layanan Aplikasi - QRIS Admin</b><br>'+(qris?'<img src="'+qris+'" style="width:140px;border-radius:8px">':'QRIS belum diisi - isi di Dashboard Admin');
+    }
+  };
+  window.tampilBayarDaftar = function(){ var v=document.getElementById('daftar_bayar'); if(!v) return; if(!v.value){ var dd=document.getElementById('daftar_bayar_detail'); if(dd){ dd.style.display='none'; dd.innerHTML=''; } return; } window.tampilBayarAdminKe('daftar_bayar_detail', v.value); };
+  window.tampilBayarLayanan = function(){ var v=document.getElementById('layanan_bayar'); if(!v) return; if(!v.value){ var dd=document.getElementById('layanan_bayar_detail'); if(dd){ dd.style.display='none'; dd.innerHTML=''; } return; } window.tampilBayarAdminKe('layanan_bayar_detail', v.value); };
+  // Simpan pembayaran Admin juga ke Supabase admin (bungkus)
+  var _origSimpanAdminBayar = window.simpanAdminBayar;
+  window.simpanAdminBayar = async function(){
+    try{ if(_origSimpanAdminBayar) _origSimpanAdminBayar(); }catch(e){}
+    try{
+      var dd={wa:document.getElementById('admin_wa').value.trim(),ewallet_nama:document.getElementById('admin_ewallet_nama').value.trim(),ewallet_nomor:document.getElementById('admin_ewallet_nomor').value.trim(),bank_nama:document.getElementById('admin_bank_nama').value.trim(),bank_pemilik:document.getElementById('admin_bank_pemilik').value.trim(),rekening:document.getElementById('admin_rekening').value.trim()};
+      await supaSet('admin','admin_bayar', JSON.stringify(dd));
+      try{ store._mem['admin_bayar']=JSON.stringify(dd); }catch(e){}
+      // refresh DAFTAR + Layanan biar langsung muncul
+      try{ window.tampilBayarAdminKe('daftar_bayar_detail', document.getElementById('daftar_bayar')?document.getElementById('daftar_bayar').value:'E-Wallet'); }catch(e){}
+      try{ window.tampilBayarAdminKe('layanan_bayar_detail', document.getElementById('layanan_bayar')?document.getElementById('layanan_bayar').value:'E-Wallet'); }catch(e){}
+    }catch(e){}
+  };
+
+  // ===== 4) Medsos Admin -> Video, Artikel Admin -> Artikel =====
+  var _origSimpanMedsos = window.simpanAdminMedsos;
+  window.simpanAdminMedsos = async function(){
+    try{ if(_origSimpanMedsos) _origSimpanMedsos(); }catch(e){}
+    try{
+      var dd={youtube:document.getElementById('admin_link_youtube').value.trim(),tiktok:document.getElementById('admin_link_tiktok').value.trim(),instagram:document.getElementById('admin_link_instagram').value.trim(),facebook:document.getElementById('admin_link_facebook').value.trim()};
+      await supaSet('admin','admin_medsos', JSON.stringify(dd));
+      try{ store._mem['admin_medsos']=JSON.stringify(dd); }catch(e){}
+      try{ renderVideoMedsosFix(); }catch(e){}
+    }catch(e){}
+  };
+  window.renderVideoMedsosFix = async function(){
+    var el=document.getElementById('video_medsos_list'); if(!el) return;
+    var d={};
+    try{
+      var raw=store.getItem('admin_medsos');
+      if(!raw) raw=await supaGet('admin','admin_medsos');
+      if(raw){ d=JSON.parse(raw); try{ store._mem['admin_medsos']=raw; }catch(e){} }
+    }catch(e){}
+    var items=[];
+    if(d.youtube) items.push('<a href="'+d.youtube+'" target="_blank" style="display:block;padding:10px;border:1px solid #ddd;border-radius:8px;margin:6px 0;text-decoration:none;color:#111">▶ YouTube - Buka Video</a>');
+    if(d.tiktok) items.push('<a href="'+d.tiktok+'" target="_blank" style="display:block;padding:10px;border:1px solid #ddd;border-radius:8px;margin:6px 0;text-decoration:none;color:#111">♪ TikTok - Buka Video</a>');
+    if(d.instagram) items.push('<a href="'+d.instagram+'" target="_blank" style="display:block;padding:10px;border:1px solid #ddd;border-radius:8px;margin:6px 0;text-decoration:none;color:#111">◎ Instagram - Buka Video</a>');
+    if(d.facebook) items.push('<a href="'+d.facebook+'" target="_blank" style="display:block;padding:10px;border:1px solid #ddd;border-radius:8px;margin:6px 0;text-decoration:none;color:#111">f Facebook - Buka Video</a>');
+    el.innerHTML=items.length?items.join(''):'<p style="font-size:12px;color:#777">Belum ada link Video. Admin isi di Dashboard Admin (4) Link Media Sosial.</p>';
+  };
+  var _origRenderVideo = window.renderVideoMedsos;
+  window.renderVideoMedsos = function(){ try{ window.renderVideoMedsosFix(); }catch(e){ try{ if(_origRenderVideo) _origRenderVideo(); }catch(e2){} } };
+
+  var _origSimpanArtikel = window.simpanArtikelAdmin;
+  window.simpanArtikelAdmin = async function(){
+    // baca dulu, lalu simpan via fungsi lama + Supabase admin
+    try{ if(_origSimpanArtikel) _origSimpanArtikel(); }catch(e){}
+    try{
+      var raw=store.getItem('admin_artikel')||'[]';
+      await supaSet('admin','admin_artikel', raw);
+      try{ renderArtikelFix(); }catch(e){}
+    }catch(e){}
+  };
+  window.renderArtikelFix = async function(){
+    var el=document.getElementById('artikel_list'); if(!el) return;
+    var list=[];
+    try{
+      var raw=store.getItem('admin_artikel');
+      if(!raw) raw=await supaGet('admin','admin_artikel');
+      if(raw){ list=JSON.parse(raw); try{ store._mem['admin_artikel']=raw; }catch(e){} }
+    }catch(e){ list=[]; }
+    el.innerHTML=list.length?list.map(function(a){ return '<div style="border:1px solid #eee;border-radius:10px;padding:12px;margin-top:10px"><b style="font-size:14px">'+String(a.judul||'').replace(/</g,'&lt;')+'</b><p style="font-size:13px;white-space:pre-wrap;margin:6px 0;line-height:1.5">'+String(a.isi||'').replace(/</g,'&lt;')+'</p></div>'; }).join(''):'<p style="font-size:12px;color:#777">Belum ada artikel.</p>';
+    // list di dashboard admin juga ikut keupdate
+    try{ if(typeof muatArtikelAdmin==='function') muatArtikelAdmin(); }catch(e){}
+  };
+  var _origRenderArtikel = window.renderArtikel;
+  window.renderArtikel = function(){ try{ window.renderArtikelFix(); }catch(e){ try{ if(_origRenderArtikel) _origRenderArtikel(); }catch(e2){} } };
+  // Saat buka Video / Artikel dari garis tiga, muat dari Supabase admin
+  var _oldBuka2 = window.bukaMenuItem;
+  // bukaMenuItem sudah dibungkus di atas, tambahkan hook video/artikel via event
+  document.addEventListener('click', function(e){
+    try{
+      var t=e.target; if(!t) return;
+      var txt=(t.textContent||'').trim();
+      if(txt==='Video') setTimeout(function(){ try{ window.renderVideoMedsosFix(); }catch(e){} }, 100);
+      if(txt==='Artikel') setTimeout(function(){ try{ window.renderArtikelFix(); }catch(e){} }, 100);
+    }catch(e){}
+  });
+
+  // Saat Admin login, muat daftar + pembayaran + medsos + artikel dari Supabase
+  var _origLoginAdmin = window.loginAdminAplikasi;
+  window.loginAdminAplikasi = async function(){
+    try{ if(_origLoginAdmin) _origLoginAdmin(); }catch(e){}
+    try{ await muatDariSupabase(); }catch(e){}
+    try{ renderAdminListExcel(); }catch(e){}
+  };
+})();
+</script>
+
+<script>
+(function(){
+  var _origAktifkan = window.aktifkanLayanan;
+  window.aktifkanLayanan = function(){
+    var l = document.getElementById('layanan_pilih');
+    var b = document.getElementById('layanan_bayar');
+    if(!l || !l.value){ alert('Pilih Layanan dulu.'); return; }
+    var _gratisL = l.value.indexOf('Free')!==-1 || l.value.indexOf('14 hari')!==-1;
+    if(!_gratisL && (!b || !b.value)){ alert('Pilih Pembayaran dulu.'); return; }
+    try{ if(_origAktifkan) _origAktifkan(); }catch(e){}
+  };
+  // Pastikan saat halaman dibuka, detail pembayaran Layanan tidak langsung muncul
+  try{
+    document.addEventListener('DOMContentLoaded', function(){
+      var lb=document.getElementById('layanan_bayar'); if(lb) lb.value='';
+      var lp=document.getElementById('layanan_pilih'); if(lp) lp.value='';
+      var dd=document.getElementById('layanan_bayar_detail'); if(dd){ dd.style.display='none'; dd.innerHTML=''; }
+    });
+    setTimeout(function(){
+      var lb=document.getElementById('layanan_bayar'); if(lb && !lb.value){ var dd=document.getElementById('layanan_bayar_detail'); if(dd){ dd.style.display='none'; dd.innerHTML=''; } }
+    }, 500);
+  }catch(e){}
+})();
+</script>
+
+<script>
+(function(){
+  function resetDaftar(){
+    try{ var dl=document.getElementById('daftar_layanan'); if(dl) dl.value=''; }catch(e){}
+    try{ var db=document.getElementById('daftar_bayar'); if(db) db.value=''; }catch(e){}
+    try{ var dd=document.getElementById('daftar_bayar_detail'); if(dd){ dd.style.display='none'; dd.innerHTML=''; } }catch(e){}
+  }
+  try{ document.addEventListener('DOMContentLoaded', resetDaftar); }catch(e){}
+  setTimeout(resetDaftar, 500);
+  // Kalau ada fungsi lama yang manggil tampilBayarDaftar pas buka, pastikan tetap sembunyi kalau belum pilih
+  var _o = window.tampilBayarDaftar;
+  window.tampilBayarDaftar = function(){
+    var v=document.getElementById('daftar_bayar');
+    if(!v || !v.value){ var dd=document.getElementById('daftar_bayar_detail'); if(dd){ dd.style.display='none'; dd.innerHTML=''; } return; }
+    try{ if(_o) _o(); }catch(e){}
+  };
+})();
+</script>
+
+<script>
+(function(){
+  function aturDaftarGratis(){
+    try{
+      var dl=document.getElementById('daftar_layanan');
+      var db=document.getElementById('daftar_bayar');
+      var dd=document.getElementById('daftar_bayar_detail');
+      if(!dl) return;
+      var gratis = dl.value.indexOf('Free')!==-1 || dl.value.indexOf('14 hari')!==-1;
+      if(gratis){
+        if(dd){ dd.style.display='none'; dd.innerHTML=''; }
+        if(db){ db.value=''; }
+      }
+    }catch(e){}
+  }
+  try{ document.getElementById('daftar_layanan').addEventListener('change', aturDaftarGratis); }catch(e){}
+  try{ document.getElementById('layanan_pilih').addEventListener('change', function(){
+    try{
+      var lp=document.getElementById('layanan_pilih'); var lb=document.getElementById('layanan_bayar'); var dd=document.getElementById('layanan_bayar_detail');
+      var g = lp && (lp.value.indexOf('Free')!==-1 || lp.value.indexOf('14 hari')!==-1);
+      if(g){ if(dd){ dd.style.display='none'; dd.innerHTML=''; } if(lb){ lb.value=''; } }
+    }catch(e){}
+  }); }catch(e){}
 })();
 </script>
 </body></html>
